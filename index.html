@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plus de NEt | Le simulateur des employeurs</title>
+<meta name="description" content="Entrez le salaire brut annuel : coût employeur 2026, net du salarié, et ce qui change avec le projet de David Lisnard.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans@5/latin-400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans@5/latin-600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans@5/latin-800.css">
+<style>
+/* ===== Charte : à remplacer par les codes exacts de Nouvelle Énergie ===== */
+:root{
+  --brand:#212B67;        /* bleu Nouvelle Énergie */
+  --brand-2:#2C3780;
+  --accent:#C3A756;       /* or */
+  --accent-dark:#8E7426;  /* or foncé, lisible sur fond clair */
+  --accent-soft:#F9F4E1;  /* crème */
+  --ink:#212B67;
+  --muted:#6B6A75;
+  --line:#ECEAE4;
+  --bg:#F9F9F9;
+  --card:#FFFFFF;
+  --good:#8E7426;
+  --font-title:"Plus Jakarta Sans",system-ui,sans-serif;
+  --font-body:"Plus Jakarta Sans",system-ui,sans-serif;
+  --radius:22px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--font-body);color:var(--ink);background:var(--bg);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--brand-2)}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+
+/* Header */
+header.top{background:var(--brand);color:#fff}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+.mark{font-family:var(--font-title);font-weight:800;font-size:24px;line-height:1;letter-spacing:-.02em}
+.mark .ne{color:var(--accent);font-weight:800}
+.mark .tag{display:block;color:var(--accent);font-size:10px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;margin-top:5px}
+.pill{font-size:12px;font-weight:600;border:2px solid var(--accent);color:#fff;border-radius:999px;padding:4px 11px}
+
+/* Hero */
+.hero{background:var(--brand);color:#fff;padding:30px 0 92px;border-top:1px solid rgba(255,255,255,.08)}
+.eyebrow{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.hero h1{font-family:var(--font-title);font-weight:800;font-size:clamp(28px,5.2vw,46px);line-height:1.1;margin:14px 0 12px;max-width:760px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{font-size:17px;opacity:.9;max-width:640px;margin:0}
+
+/* Formulaire */
+.panel{background:var(--card);border-radius:var(--radius);box-shadow:0 12px 40px rgba(33,43,103,.14);padding:22px;margin-top:-64px;position:relative}
+.grid{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:760px){.grid{grid-template-columns:1.4fr 1fr 1fr}}
+label.lbl{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px}
+.money{position:relative}
+.money input{width:100%;font-family:var(--font-title);font-weight:800;font-size:28px;color:var(--brand);border:2px solid var(--line);border-radius:10px;padding:10px 44px 10px 14px;outline:none;transition:border-color .15s}
+.money input:focus{border-color:var(--brand)}
+.money .unit{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-weight:700;color:var(--muted)}
+.hint{font-size:13px;color:var(--muted);margin-top:6px}
+.seg{display:flex;background:var(--bg);border-radius:10px;padding:4px;gap:4px}
+.seg button{flex:1;border:0;background:transparent;font:600 14px var(--font-body);color:var(--muted);padding:10px 6px;border-radius:8px;cursor:pointer}
+.seg button.on{background:var(--brand);color:#fff}
+select{width:100%;font:600 14px var(--font-body);color:var(--brand);border:2px solid var(--line);border-radius:10px;padding:11px 10px;background:#fff}
+
+/* Résultats */
+section.block{margin:28px 0}
+h2{font-family:var(--font-title);font-weight:800;font-size:24px;color:var(--brand);margin:0 0 4px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 14px;font-size:15px}
+.cards{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:760px){.cards{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.card .k{font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.12em}
+.card .v{font-family:var(--font-title);font-weight:800;font-size:30px;color:var(--brand);margin-top:4px;line-height:1.1}
+.card .v small{font-size:15px;font-weight:700;color:var(--muted)}
+.card .d{font-size:14px;color:var(--muted);margin-top:6px}
+.card.hl{background:var(--brand);border-color:var(--brand);color:#fff}
+.card.hl .k{color:var(--accent)}
+.card.hl .d{color:rgba(255,255,255,.75)}
+.card.hl .v{color:#fff}
+.card.acc{border:2px solid var(--accent)}
+.card.acc{background:var(--accent-soft)}
+.card.acc .v{color:var(--brand)}
+
+/* Barre de répartition */
+.split{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.split .ttl{font-weight:600;font-size:15px;margin-bottom:10px}
+.bar{display:flex;height:34px;border-radius:8px;overflow:hidden;background:var(--line)}
+.bar div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:700;white-space:nowrap;transition:width .35s ease}
+.b-net{background:var(--accent);color:var(--brand)!important}
+.b-sal{background:#8A93A8}
+.b-pat{background:var(--brand)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.rowlabel{font-size:13px;font-weight:600;color:var(--muted);margin:12px 0 6px}
+
+/* Lisnard */
+.lisnard{background:var(--card);border-radius:var(--radius);border:1px solid var(--line);overflow:hidden}
+.lisnard{background:var(--accent-soft);border-color:var(--accent-soft)}
+.lisnard .head{background:var(--brand);color:#fff;padding:18px 18px;border-bottom:4px solid var(--accent)}
+.lisnard .head h2{color:#fff}
+.lisnard .note{background:#fff}
+.lisnard .head p{margin:2px 0 0;opacity:.92;font-size:15px}
+.lisnard .body{padding:18px}
+.big{font-family:var(--font-title);font-weight:800;font-size:clamp(40px,9vw,58px);color:var(--brand);line-height:1}
+.big small{font-size:18px;color:var(--muted);font-weight:700}
+.scen{margin:14px 0 4px}
+.note{font-size:13px;color:var(--muted);background:var(--bg);border-radius:10px;padding:10px 12px;margin-top:14px}
+
+/* HS */
+.hsin{display:flex;align-items:center;gap:12px;margin:6px 0 14px}
+.hsin input[type=range]{flex:1;accent-color:var(--brand)}
+.hsin output{font-family:var(--font-title);font-weight:800;color:var(--brand);min-width:84px;text-align:right}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cmp .card .v{font-size:24px}
+
+/* Détail */
+details{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:4px 18px;margin-top:12px}
+summary{cursor:pointer;font-weight:600;padding:12px 0;color:var(--brand)}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:14px}
+td{padding:7px 0;border-bottom:1px solid var(--line)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td{font-weight:700;border-bottom:0;color:var(--brand)}
+tr.red td{color:var(--good)}
+
+/* Mesures */
+.meas{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:760px){.meas{grid-template-columns:repeat(3,1fr)}}
+.meas .card h3{font-family:var(--font-title);font-size:16px;color:var(--brand);margin:0 0 6px}
+.meas .card p{margin:0;font-size:14px;color:var(--muted)}
+
+
+.flow{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin-top:22px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:16px}
+.flow .s{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+.flow .n{font-family:var(--font-title);font-weight:800;font-size:clamp(22px,6vw,32px);margin-top:2px}
+.flow .n.g{color:var(--accent)}
+.flow .arr{font-size:26px;color:var(--accent);font-weight:800}
+.ratio{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.ratio div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:14px 16px}
+.ratio .n{font-family:var(--font-title);font-weight:800;font-size:clamp(34px,9vw,46px);line-height:1}
+.ratio .n.g{color:var(--accent)}
+.ratio .s{font-size:13px;opacity:.8;margin-top:4px}
+.bump{animation:bump .5s ease}
+@keyframes bump{0%{transform:scale(1)}35%{transform:scale(1.04)}100%{transform:scale(1)}}
+
+
+/* ===== Avant / après ===== */
+.vs{background:var(--brand);color:#fff;border-radius:28px;padding:24px 20px 22px;margin:22px 0;position:relative;overflow:hidden}
+.vs::after{content:"";position:absolute;right:-80px;top:-80px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(195,167,86,.28),transparent 70%);pointer-events:none}
+.vs-light{background:var(--accent-soft);color:var(--brand)}
+.vs-light::after{display:none}
+.vs-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.eb-dark{color:var(--accent-dark)}
+.vs-h{font-family:var(--font-title);font-weight:800;font-size:clamp(22px,4.6vw,30px);line-height:1.15;margin:12px 0 18px;color:#fff;letter-spacing:-.01em}
+.vs-h.dark{color:var(--brand)}
+.seg-dark{background:rgba(255,255,255,.1)}
+.seg-dark button{color:rgba(255,255,255,.75);padding:8px 12px;font-size:13px;white-space:nowrap}
+.seg-dark button.on{background:var(--accent);color:var(--brand)}
+.duel{display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;gap:10px}
+.side{border-radius:20px;padding:16px 14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
+.side.after{background:var(--accent);border-color:var(--accent);color:var(--brand);box-shadow:0 14px 40px rgba(195,167,86,.35)}
+.side.lt{background:#fff;border-color:var(--line);color:var(--brand)}
+.side.after.lt{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 14px 40px rgba(33,43,103,.25)}
+.side .tag{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.side .num{font-family:var(--font-title);font-weight:800;font-size:clamp(28px,7.5vw,48px);line-height:1.05;margin-top:8px;font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap}
+.side.before .num{opacity:.85}
+.side.before:not(.lt) .num{text-decoration:line-through;text-decoration-color:rgba(195,167,86,.7);text-decoration-thickness:3px}
+.side .cap{font-size:12px;margin-top:6px;opacity:.75;line-height:1.35}
+.arrow{align-self:center;font-size:26px;font-weight:800;color:var(--accent)}
+.arrow.dk{color:var(--accent-dark)}
+.delta{margin:18px auto 0;display:flex;flex-direction:column;align-items:center;text-align:center}
+.delta span{font-family:var(--font-title);font-weight:800;font-size:clamp(46px,13vw,84px);line-height:1;color:var(--accent);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.delta small{font-size:15px;font-weight:600;opacity:.85;margin-top:6px}
+.delta.dk span{color:var(--brand)}
+.delta.pop span{animation:pop .5s ease}
+@keyframes pop{0%{transform:scale(.92)}60%{transform:scale(1.05)}100%{transform:scale(1)}}
+.same{text-align:center;font-size:14px;opacity:.8;margin-top:8px}
+.same b{color:var(--accent)}
+.towers{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:14px;align-items:end;margin-top:24px}
+.tower{display:flex;flex-direction:column;align-items:center}
+.col{width:100%;max-width:120px;height:240px;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;background:rgba(255,255,255,.08)}
+.col>div{transition:height .7s cubic-bezier(.2,.8,.2,1);position:relative}
+.seg-pat{background:#3A4588}
+.seg-sal{background:#8F96B8}
+.seg-net{background:var(--accent);display:flex;align-items:center;justify-content:center}
+.seg-net span{font-family:var(--font-title);font-weight:800;color:var(--brand);font-size:18px}
+.tl{font-size:12px;font-weight:700;margin-top:8px;opacity:.85;text-align:center}
+.tlegend{font-size:12px;opacity:.9;align-self:center}
+.tlegend div{margin:5px 0}
+.tlegend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.tlead{font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:11px;color:var(--accent);margin-bottom:8px!important}
+.lg-net{background:var(--accent)}.lg-sal{background:#8F96B8}.lg-pat{background:#3A4588}
+.tbig{font-family:var(--font-title);font-size:22px;margin-top:12px!important}
+.tbig .gold{color:var(--accent)}
+.note.dark{background:rgba(255,255,255,.08);color:rgba(255,255,255,.8)}
+.vs-light .hsin output{color:var(--brand)}
+@media(max-width:420px){.towers{grid-template-columns:1fr 1fr}.tlegend{grid-column:1/-1}}
+
+/* Footer */
+footer{background:var(--brand);color:rgba(255,255,255,.8);font-size:13px;padding:26px 0;margin-top:40px}
+footer h4{color:var(--accent);text-transform:uppercase;letter-spacing:.12em;font-family:var(--font-title);margin:0 0 8px;font-size:14px}
+footer ul{padding-left:18px;margin:6px 0 14px}
+footer a{color:#fff}
+.disc{border-top:1px solid rgba(255,255,255,.15);padding-top:12px;margin-top:8px}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="mark">Plus de <b class="ne">NE</b>t<span class="tag">Le simulateur des employeurs</span></div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Gérants, chefs d'entreprise</span>
+    <h1>Votre salarié vous coûte <em>combien</em>, vraiment&nbsp;?</h1>
+    <p>Entrez son salaire brut annuel. On vous montre ce que vous payez aujourd'hui, ce qu'il touche vraiment, et ce que changerait le projet de David Lisnard.</p>
+  </div>
+</section>
+
+<main class="wrap">
+  <div class="panel">
+    <div class="grid">
+      <div>
+        <label class="lbl" for="brut">Salaire brut annuel</label>
+        <div class="money"><input id="brut" inputmode="numeric" autocomplete="off" value="30 000"><span class="unit">€</span></div>
+        <div class="hint" id="brutHint">soit 2 500 € brut par mois</div>
+      </div>
+      <div>
+        <label class="lbl">Statut</label>
+        <div class="seg" id="statut">
+          <button data-v="0" class="on">Non-cadre</button>
+          <button data-v="1">Cadre</button>
+        </div>
+      </div>
+      <div>
+        <label class="lbl" for="eff">Taille de l'entreprise</label>
+        <select id="eff">
+          <option value="1-10">Moins de 11 salariés</option>
+          <option value="11-19" selected>11 à 19 salariés</option>
+          <option value="20-49">20 à 49 salariés</option>
+          <option value="50+">50 salariés et plus</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- AVANT / APRÈS -->
+  <section class="vs">
+    <div class="vs-top">
+      <div class="eyebrow">Avant / après</div>
+      <div class="seg seg-dark" id="scen">
+        <button data-v="0.10" class="on">Première étape</button>
+        <button data-v="0.16">À terme</button>
+      </div>
+    </div>
+    <h2 class="vs-h">Ce que touche votre salarié chaque mois</h2>
+
+    <div class="duel">
+      <div class="side before">
+        <div class="tag">Aujourd'hui</div>
+        <div class="num" id="netAujM">–</div>
+        <div class="cap">nets par mois</div>
+      </div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="side after">
+        <div class="tag">Avec Lisnard</div>
+        <div class="num" id="netLM2">–</div>
+        <div class="cap">nets par mois</div>
+      </div>
+    </div>
+
+    <div class="delta"><span id="gainM">–</span><small id="gainA">–</small></div>
+    <div class="same">Pour vous, le coût ne bouge pas&nbsp;: <b id="coutSame">–</b> par mois.</div>
+
+    <div class="towers">
+      <div class="tower">
+        <div class="col" id="colAuj"><div class="seg-pat"></div><div class="seg-sal"></div><div class="seg-net"><span></span></div></div>
+        <div class="tl">Aujourd'hui</div>
+      </div>
+      <div class="tower">
+        <div class="col" id="colL"><div class="seg-pat"></div><div class="seg-sal"></div><div class="seg-net"><span></span></div></div>
+        <div class="tl">Avec Lisnard</div>
+      </div>
+      <div class="tlegend">
+        <div class="tlead">Sur 100&nbsp;€ que vous dépensez</div>
+        <div><i class="lg-net"></i>Net pour le salarié</div>
+        <div><i class="lg-sal"></i>Cotisations salariales</div>
+        <div><i class="lg-pat"></i>Charges patronales</div>
+        <div class="tbig"><b id="p100a">63&nbsp;€</b> → <b class="gold" id="p100l">70&nbsp;€</b></div>
+      </div>
+    </div>
+    <div class="note dark" id="noteScen"></div>
+  </section>
+
+  <!-- HEURES SUP -->
+  <section class="vs vs-light">
+    <div class="eyebrow eb-dark">Le gain direct pour vous</div>
+    <h2 class="vs-h dark">Vos heures supplémentaires</h2>
+    <div class="hsin"><input type="range" id="hs" min="0" max="8" step="1" value="4"><output id="hsOut">4 h / sem.</output></div>
+    <div class="duel">
+      <div class="side before lt">
+        <div class="tag">Aujourd'hui</div>
+        <div class="num" id="hsAuj">–</div>
+        <div class="cap">par an · majoration 25&nbsp;% + charges</div>
+      </div>
+      <div class="arrow dk" aria-hidden="true">→</div>
+      <div class="side after lt">
+        <div class="tag">Avec Lisnard</div>
+        <div class="num" id="hsL">–</div>
+        <div class="cap">par an · majoration 10&nbsp;%, sans charges</div>
+      </div>
+    </div>
+    <div class="delta dk"><span id="hsGain">–</span><small>économisés par an</small></div>
+    <div class="note" id="hsNote"></div>
+  </section>
+
+  <!-- DÉTAIL -->
+  <section class="block">
+    <h2>Votre coût aujourd'hui, en détail</h2>
+    <p class="sub">Règles de paie 2026, temps plein, droit commun.</p>
+    <div class="cards">
+      <div class="card hl"><div class="k">Coût total employeur</div><div class="v" id="cout">–</div><div class="d" id="coutM">–</div></div>
+      <div class="card"><div class="k">Charges patronales</div><div class="v" id="pat">–</div><div class="d" id="patD">–</div></div>
+      <div class="card"><div class="k">Net perçu par le salarié</div><div class="v" id="net">–</div><div class="d" id="netM">–</div></div>
+    </div>
+    <details>
+      <summary>Voir le détail ligne par ligne</summary>
+      <table id="detPat"></table>
+      <table id="detSal"></table>
+    </details>
+  </section>
+
+  <!-- AUTRES MESURES -->
+  <section class="block">
+    <h2>Les autres mesures pour les employeurs</h2>
+    <p class="sub">Pas encore chiffrables au salarié près, faute de barème publié.</p>
+    <div class="meas">
+      <div class="card"><h3>Embauche au RSA</h3><p>Charges patronales négatives pour l'embauche d'une personne au RSA depuis plus de 2 ans.</p></div>
+      <div class="card"><h3>Emploi à domicile</h3><p>Plus de charges patronales au niveau du SMIC pour les particuliers employeurs.</p></div>
+      <div class="card"><h3>Impôts de production</h3><p>Suppression de la C3S, et de la CVAE le cas échéant&nbsp;: les impôts de production passeraient de 2&nbsp;% à 1&nbsp;% du PIB.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h4>Hypothèses et sources</h4>
+    <ul>
+      <li>Calcul 2026&nbsp;: plafond de la Sécurité sociale 48&nbsp;060&nbsp;€, SMIC annuel 21&nbsp;876,40&nbsp;€, réduction générale dégressive unique (RGDU) avec Tmin 0,02, Tdelta 0,3781 (moins de 50 salariés) ou 0,3821, exposant 1,75. Temps plein, métropole, sans versement mobilité, mutuelle ni convention collective. Taux accident du travail indicatif de 1&nbsp;%.</li>
+      <li>Projet Lisnard&nbsp;: 120 milliards d'euros de baisse de cotisations rendus en salaire net, sans alourdir le coût du travail. Aucun barème officiel n'est publié. Hypothèse retenue&nbsp;: +10&nbsp;% de net en première étape (250&nbsp;€ par mois sur un salaire médian de 2&nbsp;500&nbsp;€, chiffre annoncé en août 2026) et +16&nbsp;% à terme (environ 400&nbsp;€ par mois annoncés).</li>
+      <li>Heures sup&nbsp;: 47 semaines travaillées par an. «&nbsp;Sans supplément de charges patronales&nbsp;» est interprété comme une exonération de charges patronales sur les heures sup. Déduction forfaitaire actuelle de 1,50&nbsp;€ par heure prise en compte pour les entreprises de moins de 20 salariés.</li>
+      <li>Sources&nbsp;: <a href="https://entreprendre.service-public.gouv.fr/vosdroits/F24542" target="_blank" rel="noopener">service-public.fr (RGDU)</a>, <a href="https://www.entreprises.cci-paris-idf.fr/fiches-pratiques/les-charges-sociales-au-1er-janvier-2026" target="_blank" rel="noopener">CCI Paris (taux 2026)</a>, <a href="https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-ameliorer-le-pouvoir-d-achat/" target="_blank" rel="noopener">Nouvelle Énergie (pouvoir d'achat)</a>, <a href="https://unenouvelleenergie.fr/notre-programme/" target="_blank" rel="noopener">programme</a>.</li>
+    </ul>
+    <div class="disc">Simulateur indépendant, non édité par Nouvelle Énergie. Résultats indicatifs, qui ne remplacent pas un calcul de paie.</div>
+  </div>
+</footer>
+
+<script>
+// Moteur de calcul — paramètres 2026 (métropole, droit commun, temps plein)
+const P26 = {
+  PASS: 48060,
+  SMIC_AN: 21876.40,     // 12,02 € x 1820 h (valeur gelée au 1er janvier 2026 pour la RGDU)
+  HEURES_AN: 1820,
+};
+
+function computeCost(brut, opts) {
+  const { cadre = false, effectif = '11-19', at = 0.01 } = opts || {};
+  const P = P26.PASS;
+  const B = Math.max(0, brut);
+  const T1 = Math.min(B, P);
+  const T2 = Math.min(Math.max(B - P, 0), 7 * P);
+  const B4 = Math.min(B, 4 * P);
+  const moins11 = effectif === '1-10';
+  const moins20 = effectif === '1-10' || effectif === '11-19';
+  const plus50 = effectif === '50+';
+
+  const pat = [
+    ['Maladie, maternité, invalidité, décès', 0.13 * B],
+    ['Vieillesse plafonnée', 0.0855 * T1],
+    ['Vieillesse déplafonnée', 0.0211 * B],
+    ['Allocations familiales', 0.0525 * B],
+    ['Accidents du travail (taux indicatif)', at * B],
+    ['FNAL', plus50 ? 0.005 * B : 0.001 * T1],
+    ['Contribution solidarité autonomie', 0.003 * B],
+    ['Assurance chômage', 0.04 * B4],
+    ['AGS', 0.0025 * B4],
+    ['Retraite complémentaire Agirc-Arrco', 0.0472 * T1 + 0.1295 * T2],
+    ["Contribution d'équilibre général", 0.0129 * T1 + 0.0162 * T2],
+    ["Contribution d'équilibre technique", B > P ? 0.0021 * (T1 + T2) : 0],
+    ['Formation professionnelle', (moins11 ? 0.0055 : 0.01) * B],
+    ["Taxe d'apprentissage", 0.0068 * B],
+    ['Dialogue social', 0.00016 * B],
+  ];
+  if (plus50) pat.push(['Participation construction (PEEC)', 0.0045 * B]);
+  if (cadre) {
+    pat.push(['APEC', 0.00036 * B4]);
+    pat.push(['Prévoyance cadres (minimum légal)', 0.015 * T1]);
+  }
+  const brutPat = pat.reduce((s, l) => s + l[1], 0);
+
+  // Réduction générale dégressive unique (RGDU) 2026
+  const Tmin = 0.02, Td = plus50 ? 0.3821 : 0.3781, Pexp = 1.75;
+  let coef = 0;
+  if (B > 0 && B < 3 * P26.SMIC_AN) {
+    const x = 0.5 * (3 * P26.SMIC_AN / B - 1);
+    coef = Tmin + Td * Math.pow(Math.max(x, 0), Pexp);
+    coef = Math.min(coef, Tmin + Td);
+    coef = Math.round(coef * 10000) / 10000;
+  }
+  const rgdu = coef * B;
+  const netPat = brutPat - rgdu;
+  const cout = B + netPat;
+
+  // Part salariale
+  const sal = [
+    ['Vieillesse plafonnée', 0.069 * T1],
+    ['Vieillesse déplafonnée', 0.004 * B],
+    ['Retraite complémentaire Agirc-Arrco', 0.0315 * T1 + 0.0864 * T2],
+    ["Contribution d'équilibre général", 0.0086 * T1 + 0.0108 * T2],
+    ["Contribution d'équilibre technique", B > P ? 0.0014 * (T1 + T2) : 0],
+  ];
+  if (cadre) sal.push(['APEC', 0.00024 * B4]);
+  const assietteCSG = 0.9825 * B4 + Math.max(B - 4 * P, 0) + (cadre ? 0.015 * T1 : 0);
+  sal.push(['CSG', 0.092 * assietteCSG]);
+  sal.push(['CRDS', 0.005 * assietteCSG]);
+  const totSal = sal.reduce((s, l) => s + l[1], 0);
+  const net = B - totSal;
+
+  return { brut: B, pat, brutPat, coef, rgdu, netPat, cout, sal, totSal, net,
+           tauxPatEffectif: B ? netPat / B : 0, horsSmic: B < P26.SMIC_AN };
+}
+
+// Scénario Lisnard : coût employeur inchangé, net salarié relevé de g (hypothèse)
+function lisnard(res, g) {
+  const netL = res.net * (1 + g);
+  const gainNet = netL - res.net;
+  return { netL, gainNet, coutL: res.cout,
+           partNetAuj: res.net / res.cout, partNetL: netL / res.cout };
+}
+
+// Heures supplémentaires : aujourd'hui 25 % + charges patronales vs Lisnard 10 % sans charges patronales
+function heuresSup(res, hSemaine, semaines, effectif) {
+  const H = hSemaine * semaines;
+  const tx = res.brut / P26.HEURES_AN;
+  const moins20 = effectif === '1-10' || effectif === '11-19';
+  const brutAuj = tx * 1.25 * H;
+  const coutAuj = brutAuj * (1 + res.tauxPatEffectif) - (moins20 ? 1.5 * H : 0);
+  const brutL = tx * 1.10 * H;
+  const coutL = brutL;
+  return { H, tx, brutAuj, coutAuj, brutL, coutL,
+           gainEmployeur: coutAuj - coutL, ecartSalarie: brutAuj - brutL };
+}
+
+
+
+(function(){
+  const $ = id => document.getElementById(id);
+  const eur = v => Math.round(v).toLocaleString('fr-FR') + ' €';
+  const pct = v => (v*100).toLocaleString('fr-FR',{maximumFractionDigits:1}) + ' %';
+  const state = { cadre:false, g:0.10 };
+  const prev = {};
+  function count(id, to, fmt){
+    const el = $(id); const from = prev[id] ?? 0; prev[id] = to;
+    const t0 = performance.now(), dur = 700;
+    const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || from === to) { el.innerHTML = fmt(to); return; }
+    function step(t){
+      const k = Math.min((t - t0)/dur, 1), e = 1 - Math.pow(1-k, 3);
+      el.innerHTML = fmt(from + (to-from)*e);
+      if (k < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  function bump(id){ const el=$(id); el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
+
+  function parseBrut(){
+    const n = parseInt(($('brut').value||'').replace(/[^\d]/g,''),10);
+    return isNaN(n) ? 0 : n;
+  }
+  const anim = new WeakMap();
+  function countTo(el, to, pre, suf){
+    pre = pre||''; suf = suf===undefined ? ' €' : suf;
+    const from = anim.get(el) || 0; anim.set(el, to);
+    const t0 = performance.now(), d = 650;
+    if (el._raf) cancelAnimationFrame(el._raf);
+    const step = t => {
+      const p = Math.min((t - t0)/d, 1), e = 1 - Math.pow(1-p, 3);
+      el.textContent = pre + Math.round(from + (to-from)*e).toLocaleString('fr-FR') + suf;
+      if (p < 1) el._raf = requestAnimationFrame(step);
+    };
+    el._raf = requestAnimationFrame(step);
+    const box = el.closest('.delta'); if (box && Math.round(from) !== Math.round(to)) { box.classList.remove('pop'); void box.offsetWidth; box.classList.add('pop'); }
+  }
+  function setCol(el, net, sal, pat){
+    const tot = net+sal+pat || 1;
+    const [p, s, n] = [pat, sal, net].map(v => v/tot*100);
+    el.children[0].style.height = p + '%';
+    el.children[1].style.height = s + '%';
+    el.children[2].style.height = n + '%';
+    el.children[2].firstElementChild.textContent = Math.round(n) + ' €';
+  }
+  function setBar(el, net, sal, pat){
+    const tot = net+sal+pat || 1;
+    const parts = [net,sal,pat].map(v => v/tot*100);
+    [...el.children].forEach((d,i)=>{
+      d.style.width = parts[i] + '%';
+      d.textContent = parts[i] >= 9 ? Math.round(parts[i]) + ' €' : '';
+    });
+  }
+  function table(el, title, rows, extra){
+    let h = '<tr class="tot"><td>'+title+'</td><td class="n">par an</td></tr>';
+    rows.forEach(r => { if (r[1] > 0.5) h += '<tr><td>'+r[0]+'</td><td class="n">'+eur(r[1])+'</td></tr>'; });
+    (extra||[]).forEach(r => h += '<tr class="'+(r[2]||'')+'"><td>'+r[0]+'</td><td class="n">'+r[1]+'</td></tr>');
+    el.innerHTML = h;
+  }
+
+  function render(){
+    const brut = parseBrut();
+    const eff = $('eff').value;
+    $('brutHint').textContent = brut ? 'soit ' + eur(brut/12) + ' brut par mois' : 'Entrez un montant';
+    const r = computeCost(brut, { cadre: state.cadre, effectif: eff });
+
+    count('cout', r.cout, eur);
+    $('coutM').textContent = eur(r.cout/12) + ' par mois';
+    count('pat', r.netPat, eur);
+    $('patD').textContent = pct(r.tauxPatEffectif) + ' du brut, après ' + eur(r.rgdu) + ' de réduction générale';
+    count('net', r.net, eur);
+    $('netM').textContent = eur(r.net/12) + ' par mois, avant impôt';
+    if (r.horsSmic && brut > 0) $('brutHint').textContent += ' · sous le SMIC temps plein (21 876 €)';
+
+    const L = lisnard(r, state.g);
+    countTo($('netAujM'), r.net/12);
+    countTo($('netLM2'), L.netL/12);
+    countTo($('gainM'), L.gainNet/12, '+', ' €');
+    $('gainA').textContent = 'nets en plus par mois · +' + eur(L.gainNet) + ' par an';
+    $('coutSame').textContent = eur(r.cout/12);
+    const prel = r.totSal + r.netPat, prelL = Math.max(prel - L.gainNet, 0), k = prel ? prelL/prel : 0;
+    setCol($('colAuj'), r.net, r.totSal, r.netPat);
+    setCol($('colL'), L.netL, r.totSal*k, r.netPat*k);
+    $('p100a').textContent = Math.round(L.partNetAuj*100) + '\u00a0€';
+    $('p100l').textContent = Math.round(L.partNetL*100) + '\u00a0€';
+    $('noteScen').textContent = state.g === 0.10
+      ? 'Hypothèse : +10 % de net, calée sur les 250 € par mois annoncés pour un salaire médian de 2 500 €. Le programme ne publie pas encore de barème par niveau de salaire.'
+      : 'Hypothèse : +16 % de net, calée sur les « presque 400 € » par mois annoncés à terme. Le programme ne publie pas encore de barème par niveau de salaire.';
+
+    const hsW = +$('hs').value;
+    $('hsOut').textContent = hsW + ' h / sem.';
+    const H = heuresSup(r, hsW, 47, eff);
+    countTo($('hsAuj'), Math.max(H.coutAuj,0));
+    countTo($('hsL'), H.coutL);
+    countTo($('hsGain'), Math.max(H.gainEmployeur,0), '', ' €');
+    $('hsNote').textContent = hsW
+      ? 'Pour ' + Math.round(H.H) + ' heures sup par an, à ' + H.tx.toLocaleString('fr-FR',{maximumFractionDigits:2}) + ' € brut de l\u2019heure. Côté salarié, la majoration passe de 25 % à 10 %, soit ' + eur(H.ecartSalarie) + ' brut de moins par an, sauf accord plus favorable.'
+      : 'Déplacez le curseur pour simuler des heures supplémentaires.';
+
+    table($('detPat'), 'Charges patronales', r.pat, [
+      ['Total avant réduction', eur(r.brutPat)],
+      ['Réduction générale (coefficient ' + r.coef.toLocaleString('fr-FR',{minimumFractionDigits:4}) + ')', '− ' + eur(r.rgdu), 'red'],
+      ['<b>Charges patronales nettes</b>', '<b>' + eur(r.netPat) + '</b>']
+    ]);
+    table($('detSal'), 'Cotisations et contributions salariales', r.sal, [
+      ['<b>Total salarial</b>', '<b>' + eur(r.totSal) + '</b>']
+    ]);
+  }
+
+  $('brut').addEventListener('input', e => {
+    const n = parseBrut();
+    e.target.value = n ? n.toLocaleString('fr-FR') : '';
+    render();
+  });
+  $('eff').addEventListener('change', render);
+  $('hs').addEventListener('input', render);
+  $('statut').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    [...$('statut').children].forEach(x => x.classList.toggle('on', x === b));
+    state.cadre = b.dataset.v === '1'; render();
+  });
+  $('scen').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    [...$('scen').children].forEach(x => x.classList.toggle('on', x === b));
+    state.g = parseFloat(b.dataset.v); render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>
