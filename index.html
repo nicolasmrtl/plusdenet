@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Plus de NEt | Le simulateur des employeurs</title>
-<meta name="description" content="Entrez le salaire brut annuel : coût employeur 2026, net du salarié, et ce qui change avec le projet de David Lisnard.">
+<title>Plus de NEt | Le simulateur pour les employeurs</title>
+<meta name="description" content="Employeurs : entrez le salaire brut annuel que vous versez. Votre coût total en 2026, ce qui revient à votre salarié, et ce qui change avec le projet de David Lisnard.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans@5/latin-400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans@5/latin-600.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans@5/latin-800.css">
@@ -195,6 +195,18 @@ tr.red td{color:var(--good)}
 .vs-light .hsin output{color:var(--brand)}
 @media(max-width:420px){.towers{grid-template-columns:1fr 1fr}.tlegend{grid-column:1/-1}}
 
+
+.ratio100{margin-top:26px;border-top:1px solid rgba(255,255,255,.14);padding-top:22px;text-align:center}
+.r-lead{font-family:var(--font-title);font-weight:800;font-size:clamp(18px,4.4vw,24px);color:#fff}
+.r-row{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin-top:14px}
+.r-cell{border-radius:20px;padding:14px 10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
+.r-cell b{display:block;font-family:var(--font-title);font-weight:800;font-size:clamp(40px,11vw,64px);line-height:1;letter-spacing:-.03em}
+.r-cell span{display:block;font-size:12px;opacity:.8;margin-top:6px;line-height:1.35}
+.r-cell.after{background:var(--accent);border-color:var(--accent);color:var(--brand)}
+.r-cell.after span{opacity:.85}
+.r-foot{font-size:13px;opacity:.75;margin-top:10px}
+.tl small{font-weight:600;opacity:.7}
+
 /* Footer */
 footer{background:var(--brand);color:rgba(255,255,255,.8);font-size:13px;padding:26px 0;margin-top:40px}
 footer h4{color:var(--accent);text-transform:uppercase;letter-spacing:.12em;font-family:var(--font-title);margin:0 0 8px;font-size:14px}
@@ -207,15 +219,15 @@ footer a{color:#fff}
 
 <header class="top">
   <div class="wrap">
-    <div class="mark">Plus de <b class="ne">NE</b>t<span class="tag">Le simulateur des employeurs</span></div>
+    <div class="mark">Plus de <b class="ne">NE</b>t<span class="tag">Le simulateur pour les employeurs</span></div>
   </div>
 </header>
 
 <section class="hero">
   <div class="wrap">
-    <span class="eyebrow">Gérants, chefs d'entreprise</span>
-    <h1>Votre salarié vous coûte <em>combien</em>, vraiment&nbsp;?</h1>
-    <p>Entrez son salaire brut annuel. On vous montre ce que vous payez aujourd'hui, ce qu'il touche vraiment, et ce que changerait le projet de David Lisnard.</p>
+    <span class="eyebrow">Pour les gérants et chefs d'entreprise</span>
+    <h1>Employeur&nbsp;: combien vous coûte <em>vraiment</em> votre salarié&nbsp;?</h1>
+    <p>Entrez le salaire brut annuel que vous versez. Vous voyez ce que ce salarié vous coûte au total, ce qui lui revient vraiment, et ce que changerait le projet de David Lisnard pour votre entreprise.</p>
   </div>
 </section>
 
@@ -223,19 +235,19 @@ footer a{color:#fff}
   <div class="panel">
     <div class="grid">
       <div>
-        <label class="lbl" for="brut">Salaire brut annuel</label>
+        <label class="lbl" for="brut">Salaire brut annuel que vous versez</label>
         <div class="money"><input id="brut" inputmode="numeric" autocomplete="off" value="30 000"><span class="unit">€</span></div>
         <div class="hint" id="brutHint">soit 2 500 € brut par mois</div>
       </div>
       <div>
-        <label class="lbl">Statut</label>
+        <label class="lbl">Statut de votre salarié</label>
         <div class="seg" id="statut">
           <button data-v="0" class="on">Non-cadre</button>
           <button data-v="1">Cadre</button>
         </div>
       </div>
       <div>
-        <label class="lbl" for="eff">Taille de l'entreprise</label>
+        <label class="lbl" for="eff">Taille de votre entreprise</label>
         <select id="eff">
           <option value="1-10">Moins de 11 salariés</option>
           <option value="11-19" selected>11 à 19 salariés</option>
@@ -250,46 +262,55 @@ footer a{color:#fff}
   <!-- AVANT / APRÈS -->
   <section class="vs">
     <div class="vs-top">
-      <div class="eyebrow">Avant / après</div>
+      <div class="eyebrow">Votre salarié, avant / après</div>
       <div class="seg seg-dark" id="scen">
         <button data-v="0.10" class="on">Première étape</button>
         <button data-v="0.16">À terme</button>
       </div>
     </div>
-    <h2 class="vs-h">Ce que touche votre salarié chaque mois</h2>
+    <h2 class="vs-h">Même coût pour vous, plus de net pour votre salarié</h2>
 
     <div class="duel">
       <div class="side before">
         <div class="tag">Aujourd'hui</div>
         <div class="num" id="netAujM">–</div>
-        <div class="cap">nets par mois</div>
+        <div class="cap">nets par mois versés à votre salarié</div>
       </div>
       <div class="arrow" aria-hidden="true">→</div>
       <div class="side after">
         <div class="tag">Avec Lisnard</div>
         <div class="num" id="netLM2">–</div>
-        <div class="cap">nets par mois</div>
+        <div class="cap">nets par mois versés à votre salarié</div>
       </div>
     </div>
 
     <div class="delta"><span id="gainM">–</span><small id="gainA">–</small></div>
-    <div class="same">Pour vous, le coût ne bouge pas&nbsp;: <b id="coutSame">–</b> par mois.</div>
+    <div class="same">Votre coût employeur ne bouge pas&nbsp;: <b id="coutSame">–</b> par mois.</div>
+
+    <div class="ratio100">
+      <div class="r-lead">Sur 100&nbsp;€ que vous dépensez pour ce salarié</div>
+      <div class="r-row">
+        <div class="r-cell"><b id="p100a">63&nbsp;€</b><span>lui reviennent en net<br>aujourd'hui</span></div>
+        <div class="arrow">→</div>
+        <div class="r-cell after"><b id="p100l">70&nbsp;€</b><span>lui reviennent en net<br>avec Lisnard</span></div>
+      </div>
+      <div class="r-foot">Le reste part en cotisations salariales et en charges patronales.</div>
+    </div>
 
     <div class="towers">
       <div class="tower">
         <div class="col" id="colAuj"><div class="seg-pat"></div><div class="seg-sal"></div><div class="seg-net"><span></span></div></div>
-        <div class="tl">Aujourd'hui</div>
+        <div class="tl">Aujourd'hui<br><small>100&nbsp;€ dépensés</small></div>
       </div>
       <div class="tower">
         <div class="col" id="colL"><div class="seg-pat"></div><div class="seg-sal"></div><div class="seg-net"><span></span></div></div>
-        <div class="tl">Avec Lisnard</div>
+        <div class="tl">Avec Lisnard<br><small>100&nbsp;€ dépensés</small></div>
       </div>
       <div class="tlegend">
-        <div class="tlead">Sur 100&nbsp;€ que vous dépensez</div>
-        <div><i class="lg-net"></i>Net pour le salarié</div>
+        <div class="tlead">Vos 100&nbsp;€ se répartissent en</div>
+        <div><i class="lg-net"></i>Net versé à votre salarié</div>
         <div><i class="lg-sal"></i>Cotisations salariales</div>
-        <div><i class="lg-pat"></i>Charges patronales</div>
-        <div class="tbig"><b id="p100a">63&nbsp;€</b> → <b class="gold" id="p100l">70&nbsp;€</b></div>
+        <div><i class="lg-pat"></i>Vos charges patronales</div>
       </div>
     </div>
     <div class="note dark" id="noteScen"></div>
@@ -297,34 +318,34 @@ footer a{color:#fff}
 
   <!-- HEURES SUP -->
   <section class="vs vs-light">
-    <div class="eyebrow eb-dark">Le gain direct pour vous</div>
-    <h2 class="vs-h dark">Vos heures supplémentaires</h2>
+    <div class="eyebrow eb-dark">Le gain direct pour votre entreprise</div>
+    <h2 class="vs-h dark">Ce que vous coûtent ses heures sup</h2>
     <div class="hsin"><input type="range" id="hs" min="0" max="8" step="1" value="4"><output id="hsOut">4 h / sem.</output></div>
     <div class="duel">
       <div class="side before lt">
         <div class="tag">Aujourd'hui</div>
         <div class="num" id="hsAuj">–</div>
-        <div class="cap">par an · majoration 25&nbsp;% + charges</div>
+        <div class="cap">par an pour vous · majoration 25&nbsp;% + charges patronales</div>
       </div>
       <div class="arrow dk" aria-hidden="true">→</div>
       <div class="side after lt">
         <div class="tag">Avec Lisnard</div>
         <div class="num" id="hsL">–</div>
-        <div class="cap">par an · majoration 10&nbsp;%, sans charges</div>
+        <div class="cap">par an pour vous · majoration 10&nbsp;%, sans charges patronales</div>
       </div>
     </div>
-    <div class="delta dk"><span id="hsGain">–</span><small>économisés par an</small></div>
+    <div class="delta dk"><span id="hsGain">–</span><small>économisés par an par votre entreprise</small></div>
     <div class="note" id="hsNote"></div>
   </section>
 
   <!-- DÉTAIL -->
   <section class="block">
-    <h2>Votre coût aujourd'hui, en détail</h2>
+    <h2>Ce que vous coûte votre salarié aujourd'hui</h2>
     <p class="sub">Règles de paie 2026, temps plein, droit commun.</p>
     <div class="cards">
-      <div class="card hl"><div class="k">Coût total employeur</div><div class="v" id="cout">–</div><div class="d" id="coutM">–</div></div>
-      <div class="card"><div class="k">Charges patronales</div><div class="v" id="pat">–</div><div class="d" id="patD">–</div></div>
-      <div class="card"><div class="k">Net perçu par le salarié</div><div class="v" id="net">–</div><div class="d" id="netM">–</div></div>
+      <div class="card hl"><div class="k">Ce que vous payez au total</div><div class="v" id="cout">–</div><div class="d" id="coutM">–</div></div>
+      <div class="card"><div class="k">Dont vos charges patronales</div><div class="v" id="pat">–</div><div class="d" id="patD">–</div></div>
+      <div class="card"><div class="k">Ce que touche votre salarié</div><div class="v" id="net">–</div><div class="d" id="netM">–</div></div>
     </div>
     <details>
       <summary>Voir le détail ligne par ligne</summary>
@@ -335,7 +356,7 @@ footer a{color:#fff}
 
   <!-- AUTRES MESURES -->
   <section class="block">
-    <h2>Les autres mesures pour les employeurs</h2>
+    <h2>Les autres mesures pour votre entreprise</h2>
     <p class="sub">Pas encore chiffrables au salarié près, faute de barème publié.</p>
     <div class="meas">
       <div class="card"><h3>Embauche au RSA</h3><p>Charges patronales négatives pour l'embauche d'une personne au RSA depuis plus de 2 ans.</p></div>
@@ -528,14 +549,14 @@ function heuresSup(res, hSemaine, semaines, effectif) {
     count('pat', r.netPat, eur);
     $('patD').textContent = pct(r.tauxPatEffectif) + ' du brut, après ' + eur(r.rgdu) + ' de réduction générale';
     count('net', r.net, eur);
-    $('netM').textContent = eur(r.net/12) + ' par mois, avant impôt';
+    $('netM').textContent = eur(r.net/12) + ' nets par mois, avant impôt';
     if (r.horsSmic && brut > 0) $('brutHint').textContent += ' · sous le SMIC temps plein (21 876 €)';
 
     const L = lisnard(r, state.g);
     countTo($('netAujM'), r.net/12);
     countTo($('netLM2'), L.netL/12);
     countTo($('gainM'), L.gainNet/12, '+', ' €');
-    $('gainA').textContent = 'nets en plus par mois · +' + eur(L.gainNet) + ' par an';
+    $('gainA').textContent = 'de net en plus chaque mois pour votre salarié · +' + eur(L.gainNet) + ' par an';
     $('coutSame').textContent = eur(r.cout/12);
     const prel = r.totSal + r.netPat, prelL = Math.max(prel - L.gainNet, 0), k = prel ? prelL/prel : 0;
     setCol($('colAuj'), r.net, r.totSal, r.netPat);
