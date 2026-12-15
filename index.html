@@ -129,18 +129,6 @@ tr.red td{color:var(--good)}
 .meas .card p{margin:0;font-size:14px;color:var(--muted)}
 
 
-.flow{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin-top:22px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:16px}
-.flow .s{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.75}
-.flow .n{font-family:var(--font-title);font-weight:800;font-size:clamp(22px,6vw,32px);margin-top:2px}
-.flow .n.g{color:var(--accent)}
-.flow .arr{font-size:26px;color:var(--accent);font-weight:800}
-.ratio{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.ratio div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:14px 16px}
-.ratio .n{font-family:var(--font-title);font-weight:800;font-size:clamp(34px,9vw,46px);line-height:1}
-.ratio .n.g{color:var(--accent)}
-.ratio .s{font-size:13px;opacity:.8;margin-top:4px}
-.bump{animation:bump .5s ease}
-@keyframes bump{0%{transform:scale(1)}35%{transform:scale(1.04)}100%{transform:scale(1)}}
 
 
 /* ===== Avant / après ===== */
@@ -220,6 +208,38 @@ tr.red td{color:var(--good)}
 .who button.on span{opacity:.85}
 body.mode-sal .only-emp,body.mode-emp .only-sal{display:none!important}
 .hs-sal{font-family:var(--font-title);font-size:18px;color:var(--brand);margin:0 0 6px}
+
+
+/* ===== Ligne par ligne ===== */
+.flow{background:#fff;border:1px solid var(--line);border-radius:28px;padding:24px 20px;margin:22px 0}
+.frows{margin-top:8px}
+.frow{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.frow .fl{font-weight:700;color:var(--brand);font-size:15px}
+.frow .fv{font-family:var(--font-title);font-weight:800;color:var(--brand);font-size:17px;text-align:right;font-variant-numeric:tabular-nums}
+.frow .fs{grid-column:1/-1;font-size:12px;color:var(--muted)}
+.frow .fb{grid-column:1/-1;height:10px;border-radius:6px;background:var(--bg);overflow:hidden;display:flex;margin-top:4px}
+.frow .fb i{display:block;height:100%}
+.fb .p{background:#3A4588}.fb .s{background:#8F96B8}
+.frow.minus .fv{color:#2C7A4B}
+.frow.minus .fb i{background:#9FD3B3}
+.frow.netrow{border-bottom:0}
+.frow.netrow .fl,.frow.netrow .fv{color:var(--accent-dark);font-size:18px}
+.frow.netrow .fb i{background:var(--accent)}
+.flegend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:10px}
+.flegend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.fbox{margin-top:20px;background:var(--accent-soft);border:2px solid var(--accent);border-radius:22px;padding:18px}
+.fbox-h{font-family:var(--font-title);font-weight:800;font-size:19px;color:var(--brand)}
+.ftot{margin-top:12px}
+.ftl{font-size:13px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.fbar{display:flex;height:26px;border-radius:8px;overflow:hidden;background:#fff}
+.fkeep{background:var(--brand);transition:width .6s}
+.fcut{background:repeating-linear-gradient(135deg,var(--accent) 0 8px,#D9C27E 8px 16px);transition:width .6s;box-shadow:inset 0 0 0 2px var(--accent-dark)}
+.fnums{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:6px}
+.fnums b{font-family:var(--font-title);color:var(--brand);font-size:16px}
+.fnums b.gold{color:var(--accent-dark)}
+.fcutline{margin-top:12px;font-size:14px;color:var(--brand);font-weight:600;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.fchip{background:var(--accent);color:var(--brand);border-radius:999px;padding:5px 12px;font-family:var(--font-title);font-weight:800;font-size:16px}
+.fnote{font-size:12px;color:var(--muted);margin:12px 0 0}
 
 /* Footer */
 footer{background:var(--brand);color:rgba(255,255,255,.8);font-size:13px;padding:26px 0;margin-top:40px}
@@ -333,6 +353,25 @@ footer a{color:#fff}
       </div>
     </div>
     <div class="note dark" id="noteScen"></div>
+  </section>
+
+
+  <!-- OÙ PART L'ARGENT -->
+  <section class="flow">
+    <div class="eyebrow eb-dark">Ligne par ligne</div>
+    <h2 class="vs-h dark" data-emp="Où partent les 100&nbsp;% que vous payez&nbsp;?" data-sal="Où part l'argent que votre employeur paie pour vous&nbsp;?">Où part l'argent&nbsp;?</h2>
+    <p class="sub"><span data-emp="Votre salarié vous coûte" data-sal="Votre employeur paie pour vous">Votre salarié vous coûte</span> <b id="fCout">–</b> par mois. Voici ce que devient chaque euro.</p>
+    <div id="fRows" class="frows"></div>
+    <div class="fbox">
+      <div class="fbox-h">Ce que Lisnard veut rendre en net</div>
+      <div class="ftot">
+        <div class="ftl">Total prélevé chaque mois</div>
+        <div class="fbar"><div class="fkeep" id="fKeep"></div><div class="fcut" id="fCut"></div></div>
+        <div class="fnums"><span><b id="fPrelA">–</b> aujourd'hui</span><span><b id="fPrelL" class="gold">–</b> avec Lisnard</span></div>
+      </div>
+      <div class="fcutline"><span class="fchip">−&nbsp;<b id="fCutM">–</b> par mois</span><span data-emp="de prélèvements en moins, versés en net à votre salarié" data-sal="de prélèvements en moins, versés en net sur votre fiche de paie">de prélèvements en moins, versés en net</span></div>
+      <p class="fnote">Le programme prévoit 120&nbsp;milliards d'euros de baisse des cotisations patronales et salariales, sans dire encore quelles lignes baissent ni de combien. Le montant surligné est le total rendu en net selon notre hypothèse, pas une répartition officielle par ligne.</p>
+    </div>
   </section>
 
   <!-- HEURES SUP -->
@@ -541,6 +580,40 @@ function heuresSup(res, hSemaine, semaines, effectif) {
     el._raf = requestAnimationFrame(step);
     const box = el.closest('.delta'); if (box && Math.round(from) !== Math.round(to)) { box.classList.remove('pop'); void box.offsetWidth; box.classList.add('pop'); }
   }
+
+  function flowRender(r, L){
+    const groups = [
+      ['Retraite', /Vieillesse|Agirc|équilibre|APEC/],
+      ['Santé (maladie, maternité)', /Maladie/],
+      ['CSG et CRDS', /CSG|CRDS/],
+      ['Famille', /familiales/],
+      ['Chômage', /chômage|AGS/],
+      ['Formation, logement, autres', /.*/]
+    ];
+    const acc = groups.map(g => ({ name:g[0], re:g[1], p:0, s:0 }));
+    const put = (lines, key) => lines.forEach(([lbl, v]) => { const g = acc.find(a => a.re.test(lbl)); g[key] += v; });
+    put(r.pat, 'p'); put(r.sal, 's');
+    const C = r.cout, m = v => eur(v/12);
+    const w = v => Math.max(v/C*100, 0).toFixed(2) + '%';
+    const emp = state.mode === 'emp';
+    let h = '';
+    acc.sort((a,b) => (b.p+b.s)-(a.p+a.s)).forEach(a => {
+      const t = a.p + a.s; if (t < 1) return;
+      const sub = [a.p>1 ? (emp?'votre part ':'part employeur ') + m(a.p) : '', a.s>1 ? (emp?'part salarié ':'votre part ') + m(a.s) : ''].filter(Boolean).join(' · ');
+      h += '<div class="frow"><div class="fl">'+a.name+'</div><div class="fv">'+m(t)+'</div><div class="fb"><i class="p" style="width:'+w(a.p)+'"></i><i class="s" style="width:'+w(a.s)+'"></i></div><div class="fs">'+sub+'</div></div>';
+    });
+    if (r.rgdu > 1) h += '<div class="frow minus"><div class="fl">Allègement de charges (réduction générale)</div><div class="fv">−'+m(r.rgdu)+'</div><div class="fb"><i style="width:'+w(r.rgdu)+'"></i></div><div class="fs">Déjà déduit des charges patronales aujourd\u2019hui</div></div>';
+    h += '<div class="frow netrow"><div class="fl">'+(emp?'Net versé à votre salarié':'Votre salaire net')+'</div><div class="fv">'+m(r.net)+'</div><div class="fb"><i style="width:'+w(r.net)+'"></i></div></div>';
+    h += '<div class="flegend"><span><i style="background:#3A4588"></i>'+(emp?'Votre part (patronale)':'Part de votre employeur')+'</span><span><i style="background:#8F96B8"></i>'+(emp?'Part du salarié':'Votre part (salariale)')+'</span></div>';
+    $('fRows').innerHTML = h;
+    $('fCout').textContent = m(C);
+    const prel = r.totSal + r.netPat, prelL = Math.max(prel - L.gainNet, 0);
+    $('fKeep').style.width = (prelL/prel*100) + '%';
+    $('fCut').style.width = (L.gainNet/prel*100) + '%';
+    $('fPrelA').textContent = m(prel);
+    $('fPrelL').textContent = m(prelL);
+    $('fCutM').textContent = m(L.gainNet);
+  }
   function setCol(el, net, sal, pat){
     const tot = net+sal+pat || 1;
     const [p, s, n] = [pat, sal, net].map(v => v/tot*100);
@@ -584,6 +657,7 @@ function heuresSup(res, hSemaine, semaines, effectif) {
     countTo($('gainM'), L.gainNet/12, '+', ' €');
     $('gainA').textContent = (state.mode==='sal' ? 'de net en plus chaque mois pour vous · +' : 'de net en plus chaque mois pour votre salarié · +') + eur(L.gainNet) + ' par an';
     $('coutSame').textContent = eur(r.cout/12);
+    flowRender(r, L);
     const prel = r.totSal + r.netPat, prelL = Math.max(prel - L.gainNet, 0), k = prel ? prelL/prel : 0;
     setCol($('colAuj'), r.net, r.totSal, r.netPat);
     setCol($('colL'), L.netL, r.totSal*k, r.netPat*k);
