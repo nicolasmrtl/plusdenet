@@ -14,6 +14,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://plusdenet.fr/og.png">
 <meta name="theme-color" content="#212B67">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Entrez votre salaire brut : combien de net en plus sur votre fiche de paie avec le projet de David Lisnard. Version chef d'entreprise disponible.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans@5/latin-400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans@5/latin-600.css">
@@ -300,6 +302,24 @@ footer{padding-bottom:90px}
 .netto-bubble{position:absolute;left:calc(50% + 62px);top:6px;background:#fff;color:var(--brand);font:800 13px var(--font-title);padding:7px 11px;border-radius:14px 14px 14px 4px;white-space:nowrap;opacity:0;transform:scale(.6);transform-origin:0 100%;transition:all .3s cubic-bezier(.3,1.6,.5,1)}
 .netto-bubble.on{opacity:1;transform:none}
 
+/* ===== Logo ===== */
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
+.brand-ico{width:50px;height:50px;border-radius:16px;background:var(--accent);display:flex;align-items:flex-end;justify-content:center;overflow:hidden;flex:none;box-shadow:inset 0 -3px 0 rgba(0,0,0,.12)}
+.brand-ico svg{width:46px;height:46px;margin-bottom:-2px}
+header.top .wrap{height:76px}
+/* ===== Saisie rapide ===== */
+.unit-seg{display:inline-flex;background:var(--bg);border-radius:999px;padding:3px;margin-left:8px;vertical-align:middle}
+.unit-seg button{border:0;background:transparent;font:700 12px var(--font-body);color:var(--muted);padding:4px 10px;border-radius:999px;cursor:pointer}
+.unit-seg button.on{background:var(--brand);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips button{border:1.5px solid var(--line);background:#fff;color:var(--brand);font:700 13px var(--font-body);padding:7px 11px;border-radius:999px;cursor:pointer}
+.chips button.on{border-color:var(--accent);background:var(--accent-soft)}
+.chips span{font-size:12px;color:var(--muted);align-self:center;margin-right:2px}
+/* ===== Défi ===== */
+.share-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.share-row .cta-share{margin:0}
+.cta-defi{border:2px solid rgba(255,255,255,.5);background:transparent;color:#fff;font:800 15px var(--font-title);padding:10px 18px;border-radius:999px;cursor:pointer}
+.fab b{font-variant-numeric:tabular-nums}
 /* Footer */
 footer{background:var(--brand);color:rgba(255,255,255,.8);font-size:13px;padding:26px 0;margin-top:40px}
 footer h4{color:var(--accent);text-transform:uppercase;letter-spacing:.12em;font-family:var(--font-title);margin:0 0 8px;font-size:14px}
@@ -312,7 +332,7 @@ footer a{color:#fff}
 
 <header class="top">
   <div class="wrap">
-    <div class="mark">Plus de <b class="ne">NE</b>t<span class="tag" data-emp="Le simulateur pour les employeurs" data-sal="Le simulateur pour les salariés">Le simulateur pour les salariés</span></div>
+    <a class="brand" href="./" aria-label="Plus de NEt, accueil"><span class="brand-ico" id="brandIco"></span><span class="mark">Plus de <b class="ne">NE</b>t<span class="tag" data-emp="Le simulateur pour les employeurs" data-sal="Le simulateur pour les salariés">Le simulateur pour les salariés</span></span></a>
   </div>
 </header>
 
@@ -323,9 +343,9 @@ footer a{color:#fff}
       <button data-m="sal" role="tab" class="on"><b>Salarié</b><span>Combien je gagne en plus&nbsp;?</span></button>
       <button data-m="emp" role="tab"><b>Chef d'entreprise</b><span>Le coût de mon salarié</span></button>
     </div>
-    <span class="eyebrow" data-emp="Pour les gérants et chefs d'entreprise" data-sal="Pour les salariés">Pour les gérants et chefs d'entreprise</span>
-    <h1 data-emp="Employeur&nbsp;: combien vous coûte <em>vraiment</em> votre salarié&nbsp;?" data-sal="Salarié&nbsp;: combien de <em>net en plus</em> sur votre fiche de paie&nbsp;?">Employeur&nbsp;: combien vous coûte <em>vraiment</em> votre salarié&nbsp;?</h1>
-    <p data-emp="Entrez le salaire brut annuel que vous versez. Vous voyez ce que ce salarié vous coûte au total, ce qui lui revient vraiment, et ce que changerait le projet de David Lisnard pour votre entreprise." data-sal="Entrez votre salaire brut annuel. Vous voyez ce que vous touchez aujourd'hui, ce que votre employeur paie vraiment pour vous, et ce que changerait le projet de David Lisnard sur votre fiche de paie.">Entrez le salaire brut annuel que vous versez.</p>
+    <span class="eyebrow" data-emp="Projet de David Lisnard · 10 secondes" data-sal="Projet de David Lisnard · 10 secondes">Projet de David Lisnard · 10 secondes</span>
+    <h1 data-emp="Employeur&nbsp;: combien vous coûte <em>vraiment</em> votre salarié&nbsp;?" data-sal="Combien de <em>net en plus</em> sur votre fiche de paie&nbsp;?">Employeur&nbsp;: combien vous coûte <em>vraiment</em> votre salarié&nbsp;?</h1>
+    <p data-emp="Entrez le salaire brut que vous versez : son coût réel, son net, et ce qui change avec David Lisnard." data-sal="Entrez votre salaire brut, le résultat s'affiche tout de suite.">Entrez le salaire brut annuel que vous versez.</p>
   </div>
 </section>
 
@@ -333,9 +353,10 @@ footer a{color:#fff}
   <div class="panel">
     <div class="grid">
       <div>
-        <label class="lbl" for="brut" data-emp="Salaire brut annuel que vous versez" data-sal="Votre salaire brut annuel">Salaire brut annuel que vous versez</label>
-        <div class="money"><input id="brut" inputmode="numeric" autocomplete="off" value="30 000"><span class="unit">€</span></div>
-        <div class="hint" id="brutHint">soit 2 500 € brut par mois</div>
+        <label class="lbl" for="brut"><span data-emp="Salaire brut que vous versez" data-sal="Votre salaire brut">Votre salaire brut</span><span class="unit-seg" id="unitSeg"><button data-u="m" class="on">par mois</button><button data-u="a">par an</button></span></label>
+        <div class="money"><input id="brut" inputmode="numeric" autocomplete="off" value="2 500"><span class="unit">€</span></div>
+        <div class="hint" id="brutHint">soit 30 000 € brut par an</div>
+        <div class="chips" id="chips"><span>Essayez&nbsp;:</span><button data-m="1900">1 900 €</button><button data-m="2500">2 500 €</button><button data-m="3500">3 500 €</button><button data-m="5000">5 000 €</button></div>
       </div>
       <div>
         <label class="lbl" data-emp="Statut de votre salarié" data-sal="Votre statut">Statut de votre salarié</label>
@@ -384,7 +405,7 @@ footer a{color:#fff}
 
     <div class="netto-wrap"><div class="netto" id="netto" aria-hidden="true"></div><div class="netto-bubble" id="nettoBubble">Joues pleines&nbsp;!</div></div>
     <div class="delta"><span id="gainM">–</span><small id="gainA">–</small></div>
-    <button class="cta-share" data-share>Partager mon résultat</button>
+    <div class="share-row"><button class="cta-share" data-share>Partager mon résultat</button><button class="cta-defi" id="defi">Défier un ami</button></div>
     <div class="same"><span data-emp="Votre coût employeur ne bouge pas&nbsp;:" data-sal="Le coût pour votre employeur ne bouge pas&nbsp;:">Votre coût employeur ne bouge pas&nbsp;:</span> <b id="coutSame">–</b> par mois.</div>
 
     <div class="ratio100">
@@ -496,7 +517,7 @@ footer a{color:#fff}
 <!-- ===== Partage ===== -->
 <button class="fab" id="fab" data-share aria-label="Partager mon résultat">
   <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
-  <span>Partager</span>
+  <span>Partager <b id="fabGain"></b></span>
 </button>
 <div class="sheet" id="sheet" hidden>
   <div class="sheet-bg" data-close></div>
@@ -646,7 +667,7 @@ function nettoSVG(puff, opts){
   const cr = 20 + 9 * p, cy = 23 + 6 * p, cx = 44 + 2 * p;   // rayon et position des joues
   const coinsInCheek = p > 0.5;
   const sw = 3.2;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 210" ${opts.attrs || ''}>
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${opts.viewBox || '0 0 200 210'}" ${opts.attrs || ''}>
   <g stroke="${N}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round">
     <!-- pieds -->
     <ellipse cx="70" cy="196" rx="17" ry="8" fill="${PINK}"/>
@@ -705,7 +726,7 @@ function nettoSVG(puff, opts){
   const $ = id => document.getElementById(id);
   const eur = v => Math.round(v).toLocaleString('fr-FR') + ' €';
   const pct = v => (v*100).toLocaleString('fr-FR',{maximumFractionDigits:1}) + ' %';
-  const state = { cadre:false, g:0.10, mode:'sal' };
+  const state = { cadre:false, g:0.10, mode:'sal', unit:'m' };
   const prev = {};
   function count(id, to, fmt){
     const el = $(id); const from = prev[id] ?? 0; prev[id] = to;
@@ -721,9 +742,15 @@ function nettoSVG(puff, opts){
   }
   function bump(id){ const el=$(id); el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
 
-  function parseBrut(){
-    const n = parseInt(($('brut').value||'').replace(/[^\d]/g,''),10);
-    return isNaN(n) ? 0 : n;
+  function rawBrut(){ const n = parseInt(($('brut').value||'').replace(/[^\d]/g,''),10); return isNaN(n) ? 0 : n; }
+  // Toujours un brut ANNUEL pour le moteur de calcul
+  function parseBrut(){ const n = rawBrut(); return state.unit === 'm' ? n * 12 : n; }
+  function setUnit(u){
+    const an = parseBrut(); state.unit = u;
+    [...$('unitSeg').children].forEach(x => x.classList.toggle('on', x.dataset.u === u));
+    const v = u === 'm' ? Math.round(an/12) : an;
+    $('brut').value = v ? v.toLocaleString('fr-FR') : '';
+    render();
   }
   const anim = new WeakMap();
   function countTo(el, to, pre, suf){
@@ -799,7 +826,8 @@ function nettoSVG(puff, opts){
   function render(){
     const brut = parseBrut();
     const eff = $('eff').value;
-    $('brutHint').textContent = brut ? 'soit ' + eur(brut/12) + ' brut par mois' : 'Entrez un montant';
+    $('brutHint').textContent = brut ? (state.unit === 'm' ? 'soit ' + eur(brut) + ' brut par an' : 'soit ' + eur(brut/12) + ' brut par mois') : 'Entrez un montant';
+    [...$('chips').querySelectorAll('button')].forEach(x => x.classList.toggle('on', state.unit === 'm' && +x.dataset.m === rawBrut()));
     const r = computeCost(brut, { cadre: state.cadre, effectif: eff });
 
     count('cout', r.cout, eur);
@@ -808,7 +836,7 @@ function nettoSVG(puff, opts){
     $('patD').textContent = pct(r.tauxPatEffectif) + ' du brut, après ' + eur(r.rgdu) + ' de réduction générale';
     count('net', r.net, eur);
     $('netM').textContent = eur(r.net/12) + ' nets par mois, avant impôt';
-    if (r.horsSmic && brut > 0) $('brutHint').textContent += ' · sous le SMIC temps plein (21 876 €)';
+    if (r.horsSmic && brut > 0) $('brutHint').textContent += ' · sous le SMIC temps plein';
 
     const L = lisnard(r, state.g);
     countTo($('netAujM'), r.net/12);
@@ -817,6 +845,7 @@ function nettoSVG(puff, opts){
     $('gainA').textContent = (state.mode==='sal' ? 'de net en plus chaque mois pour vous · +' : 'de net en plus chaque mois pour votre salarié · +') + eur(L.gainNet) + ' par an';
     $('coutSame').textContent = eur(r.cout/12);
     flowRender(r, L);
+    $('fabGain').textContent = L.gainNet > 0 ? '+' + eur(L.gainNet/12) : '';
     const gr = Math.round(L.gainNet/12); if (gr !== lastGain) { lastGain = gr; nettoCelebrate(); }
     const prel = r.totSal + r.netPat, prelL = Math.max(prel - L.gainNet, 0), k = prel ? prelL/prel : 0;
     setCol($('colAuj'), r.net, r.totSal, r.netPat);
@@ -847,8 +876,15 @@ function nettoSVG(puff, opts){
     ]);
   }
 
+  $('unitSeg').addEventListener('click', e => { const x = e.target.closest('button'); if (x) { e.preventDefault(); if (x.dataset.u !== state.unit) setUnit(x.dataset.u); } });
+  $('chips').addEventListener('click', e => {
+    const x = e.target.closest('button'); if (!x) return;
+    if (state.unit !== 'm') { state.unit = 'm'; [...$('unitSeg').children].forEach(y => y.classList.toggle('on', y.dataset.u === 'm')); }
+    $('brut').value = (+x.dataset.m).toLocaleString('fr-FR'); render();
+    if (!pulsed) { pulsed = true; $('fab').classList.add('pulse'); }
+  });
   $('brut').addEventListener('input', e => {
-    const n = parseBrut();
+    const n = rawBrut();
     e.target.value = n ? n.toLocaleString('fr-FR') : '';
     render();
   });
@@ -866,6 +902,18 @@ function nettoSVG(puff, opts){
   });
 
 
+  /* ===== Défi ===== */
+  function defiText(){
+    const s = snapshot(), g = eur(s.L.gainNet/12);
+    return s.mode === 'emp'
+      ? 'Chef d’entreprise ? J’ai fait le calcul : avec le projet de David Lisnard, mon salarié toucherait +' + g + ' nets par mois, sans un euro de plus pour moi. Et pour les tiens ? Fais le test en 10 secondes 👉 '
+      : 'J’ai fait le calcul : avec le projet de David Lisnard, je toucherais +' + g + ' nets par mois. Je te défie de faire mieux 😏 Fais le test en 10 secondes 👉 ';
+  }
+  $('defi').addEventListener('click', async () => {
+    const url = SITE + (state.mode === 'emp' ? '#employeur' : ''), txt = defiText();
+    if (navigator.share) { try { await navigator.share({ text: txt + url }); return; } catch(e) { return; } }
+    window.open('https://wa.me/?text=' + encodeURIComponent(txt + url), '_blank', 'noopener');
+  });
   /* ===== Netto ===== */
   let nettoPuff = 0, nettoRaf = 0, bubbleT = 0;
   function nettoDraw(p){ $('netto').innerHTML = nettoSVG(p); }
@@ -1134,7 +1182,7 @@ function nettoSVG(puff, opts){
   // Ouvre une simulation partagée : ?b=30000&c=0&e=11-19&g=0.1&h=4
   (function readParams(){
     const q = new URLSearchParams(location.search);
-    if (q.has('b')) { const n = parseInt(q.get('b'),10); if (n > 0) $('brut').value = n.toLocaleString('fr-FR'); }
+    if (q.has('b')) { const n = parseInt(q.get('b'),10); if (n > 0) $('brut').value = Math.round(n/12).toLocaleString('fr-FR'); }
     if (q.get('c') === '1') { state.cadre = true; [...$('statut').children].forEach(x => x.classList.toggle('on', x.dataset.v === '1')); }
     if (q.has('e') && [...$('eff').options].some(o => o.value === q.get('e'))) $('eff').value = q.get('e');
     if (q.get('g') === '0.16') { state.g = 0.16; [...$('scen').children].forEach(x => x.classList.toggle('on', x.dataset.v === '0.16')); }
@@ -1144,6 +1192,7 @@ function nettoSVG(puff, opts){
   let pulsed = false;
   $('brut').addEventListener('change', () => { if (!pulsed) { pulsed = true; $('fab').classList.add('pulse'); } });
 
+  $('brandIco').innerHTML = nettoSVG(0.25, { viewBox: '14 8 172 150' });
   function setMode(m, push){
     state.mode = m;
     document.body.classList.toggle('mode-sal', m==='sal');

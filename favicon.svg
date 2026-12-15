@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#C3A756"/><svg x="3" y="8" width="58" height="58" viewBox="14 8 172 150">
+  <g stroke="#212B67" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+    <!-- pieds -->
+    <ellipse cx="70" cy="196" rx="17" ry="8" fill="#F3A7A0"/>
+    <ellipse cx="130" cy="196" rx="17" ry="8" fill="#F3A7A0"/>
+    <!-- corps -->
+    <path d="M100 66 C150 66 176 112 172 150 C168 186 138 200 100 200 C62 200 32 186 28 150 C24 112 50 66 100 66 Z" fill="#E9B872"/>
+    <ellipse cx="100" cy="158" rx="46" ry="38" fill="#FFF4E0" stroke="none"/>
+    <!-- oreilles -->
+    <circle cx="52" cy="40" r="20" fill="#E9B872"/>
+    <circle cx="52" cy="40" r="10" fill="#F3A7A0" stroke="none"/>
+    <circle cx="148" cy="40" r="20" fill="#E9B872"/>
+    <circle cx="148" cy="40" r="10" fill="#F3A7A0" stroke="none"/>
+    <!-- tête -->
+    <ellipse cx="100" cy="82" rx="64" ry="54" fill="#E9B872"/>
+    <path d="M100 40 C106 50 106 58 100 64 C94 58 94 50 100 40 Z" fill="#D9A158" stroke="none"/>
+    <!-- joues -->
+    <g>
+      <ellipse cx="49.5" cy="104.75" rx="26.25" ry="24.5" fill="#FFF4E0"/>
+      <ellipse cx="150.5" cy="104.75" rx="26.25" ry="24.5" fill="#FFF4E0"/>
+      
+      <ellipse cx="53.5" cy="112.75" rx="9" ry="6" fill="#F3A7A0" stroke="none" opacity=".75"/>
+      <ellipse cx="146.5" cy="112.75" rx="9" ry="6" fill="#F3A7A0" stroke="none" opacity=".75"/>
+    </g>
+    <!-- museau -->
+    <ellipse cx="100" cy="102" rx="24" ry="18" fill="#FFF4E0"/>
+    <!-- yeux -->
+    <ellipse cx="78" cy="80" rx="8" ry="9.5" fill="#212B67" stroke="none"/>
+    <ellipse cx="122" cy="80" rx="8" ry="9.5" fill="#212B67" stroke="none"/>
+    <circle cx="81" cy="76" r="3.2" fill="#fff" stroke="none"/>
+    <circle cx="125" cy="76" r="3.2" fill="#fff" stroke="none"/>
+    <circle cx="76" cy="84" r="1.4" fill="#fff" stroke="none"/>
+    <circle cx="120" cy="84" r="1.4" fill="#fff" stroke="none"/>
+    <!-- nez, bouche, dents -->
+    <path d="M94 93 Q100 89 106 93 Q103 99 100 99 Q97 99 94 93 Z" fill="#F3A7A0"/>
+    <path d="M100 100 L100 104 M91 104 Q95.5 109 100 104 Q104.5 109 109 104" fill="none" stroke-width="2.6"/>
+    <rect x="96" y="106" width="8" height="7" rx="1.5" fill="#fff" stroke-width="2.2"/>
+    <line x1="100" y1="106" x2="100" y2="113" stroke-width="1.6"/>
+    <!-- foulard bleu nuit -->
+    <path d="M58 124 Q100 142 142 124 L138 136 Q100 154 62 136 Z" fill="#212B67"/>
+    <circle cx="100" cy="140" r="5" fill="#C3A756" stroke="#8E7426" stroke-width="2"/>
+    <!-- pièce tenue dans les pattes -->
+    <circle cx="100" cy="166" r="25" fill="#C3A756" stroke="#8E7426" stroke-width="3.4"/>
+    <circle cx="100" cy="166" r="18" fill="none" stroke="#E6CE85" stroke-width="2.4"/>
+    <text x="100" y="175.5" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="800" font-size="25" fill="#212B67" stroke="none">€</text>
+    <!-- pattes -->
+    <ellipse cx="74" cy="160" rx="11" ry="9" fill="#E9B872" transform="rotate(-20 74 160)"/>
+    <ellipse cx="126" cy="160" rx="11" ry="9" fill="#E9B872" transform="rotate(20 126 160)"/>
+  </g>
+</svg></svg>
