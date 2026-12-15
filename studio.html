@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Studio Netto | Plus de NEt</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans@5/latin-400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans@5/latin-600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans@5/latin-800.css">
+<style>
+:root{--brand:#212B67;--accent:#C3A756;--cream:#F9F4E1;--line:#E4E2DA;--muted:#6B6A75;--bg:#F6F6F4;--f:"Plus Jakarta Sans",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--f);background:var(--bg);color:var(--brand)}
+header{background:var(--brand);color:#fff;padding:14px 18px;display:flex;align-items:center;gap:10px}
+header b{font-weight:800;font-size:19px}
+header b i{font-style:normal;color:var(--accent)}
+header span{font-size:12px;opacity:.7;margin-left:auto}
+.wrap{max-width:1000px;margin:0 auto;padding:16px;display:grid;gap:16px}
+@media(min-width:820px){.wrap{grid-template-columns:1fr 340px;align-items:start}}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px}
+h2{font-size:15px;margin:0 0 12px;font-weight:800}
+label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin:12px 0 5px}
+input,textarea,select{width:100%;font:600 15px var(--f);color:var(--brand);border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}
+textarea{min-height:70px;resize:vertical}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.seg button{border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px 6px;font:700 13px var(--f);color:var(--brand);cursor:pointer}
+.seg button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.go{width:100%;margin-top:16px;border:0;background:var(--accent);color:var(--brand);font:800 17px var(--f);padding:15px;border-radius:14px;cursor:pointer}
+.go:disabled{opacity:.6}
+.sub{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.sub button{border:2px solid var(--line);background:#fff;border-radius:12px;padding:11px;font:700 14px var(--f);color:var(--brand);cursor:pointer}
+.prev{position:sticky;top:12px}
+.prev canvas{width:100%;aspect-ratio:9/16;border-radius:18px;background:var(--brand);display:block}
+.note{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.45}
+.only-rep{display:none}
+body.t-rep .only-rep{display:block}
+.status{font-size:13px;font-weight:700;margin-top:10px;min-height:18px}
+</style>
+</head>
+<body class="t-calc">
+<header><b>Plus de <i>NE</i>t</b>&nbsp;· Studio Netto<span>page non référencée</span></header>
+<div class="wrap">
+  <div class="card">
+    <h2>1. Le type de vidéo</h2>
+    <div class="seg" id="tpl">
+      <button data-t="calc" class="on">Calcul salarié</button>
+      <button data-t="rep">Réponse à un commentaire</button>
+      <button data-t="emp">Chef d'entreprise</button>
+    </div>
+
+    <div class="only-rep">
+      <label for="pseudo">Pseudo de la personne (facultatif)</label>
+      <input id="pseudo" placeholder="@julie.75" autocomplete="off">
+      <label for="comment">Son commentaire</label>
+      <textarea id="comment" placeholder="Et moi à 2 300 € brut ?"></textarea>
+    </div>
+
+    <h2 style="margin-top:18px">2. Le calcul</h2>
+    <div class="row">
+      <div><label for="brut">Salaire brut par mois</label><input id="brut" inputmode="numeric" value="2 500"></div>
+      <div><label for="scen">Étape du projet</label><select id="scen"><option value="0.10">Première étape</option><option value="0.16">À terme</option></select></div>
+    </div>
+    <div class="row">
+      <div><label for="cadre">Statut</label><select id="cadre"><option value="0">Non-cadre</option><option value="1">Cadre</option></select></div>
+      <div><label for="eff">Entreprise</label><select id="eff"><option value="1-10">Moins de 11</option><option value="11-19" selected>11 à 19</option><option value="20-49">20 à 49</option><option value="50+">50 et plus</option></select></div>
+    </div>
+    <label for="hook">Accroche (laisser vide pour l'accroche automatique)</label>
+    <input id="hook" placeholder="2 500 € brut ? Regarde." autocomplete="off">
+
+    <button class="go" id="go">Créer la vidéo</button>
+    <div class="sub"><button id="dlImg">Image de couverture</button><button id="replay">Revoir l'aperçu</button></div>
+    <div class="status" id="status"></div>
+    <p class="note">La vidéo dure environ 9 secondes, au format 9:16. Sur téléphone, le menu de partage s'ouvre pour l'envoyer à TikTok. Ajoute la musique ou la voix de synthèse dans l'appli. Le texte « simulation, hypothèses sur plusdenet.fr » est toujours incrusté.</p>
+  </div>
+  <div class="prev"><canvas id="cv" width="1080" height="1920"></canvas></div>
+</div>
+
+<script>
+// Moteur de calcul — paramètres 2026 (métropole, droit commun, temps plein)
+const P26 = {
+  PASS: 48060,
+  SMIC_AN: 21876.40,     // 12,02 € x 1820 h (valeur gelée au 1er janvier 2026 pour la RGDU)
+  HEURES_AN: 1820,
+};
+
+function computeCost(brut, opts) {
+  const { cadre = false, effectif = '11-19', at = 0.01 } = opts || {};
+  const P = P26.PASS;
+  const B = Math.max(0, brut);
+  const T1 = Math.min(B, P);
+  const T2 = Math.min(Math.max(B - P, 0), 7 * P);
+  const B4 = Math.min(B, 4 * P);
+  const moins11 = effectif === '1-10';
+  const moins20 = effectif === '1-10' || effectif === '11-19';
+  const plus50 = effectif === '50+';
+
+  const pat = [
+    ['Maladie, maternité, invalidité, décès', 0.13 * B],
+    ['Vieillesse plafonnée', 0.0855 * T1],
+    ['Vieillesse déplafonnée', 0.0211 * B],
+    ['Allocations familiales', 0.0525 * B],
+    ['Accidents du travail (taux indicatif)', at * B],
+    ['FNAL', plus50 ? 0.005 * B : 0.001 * T1],
+    ['Contribution solidarité autonomie', 0.003 * B],
+    ['Assurance chômage', 0.04 * B4],
+    ['AGS', 0.0025 * B4],
+    ['Retraite complémentaire Agirc-Arrco', 0.0472 * T1 + 0.1295 * T2],
+    ["Contribution d'équilibre général", 0.0129 * T1 + 0.0162 * T2],
+    ["Contribution d'équilibre technique", B > P ? 0.0021 * (T1 + T2) : 0],
+    ['Formation professionnelle', (moins11 ? 0.0055 : 0.01) * B],
+    ["Taxe d'apprentissage", 0.0068 * B],
+    ['Dialogue social', 0.00016 * B],
+  ];
+  if (plus50) pat.push(['Participation construction (PEEC)', 0.0045 * B]);
+  if (cadre) {
+    pat.push(['APEC', 0.00036 * B4]);
+    pat.push(['Prévoyance cadres (minimum légal)', 0.015 * T1]);
+  }
+  const brutPat = pat.reduce((s, l) => s + l[1], 0);
+
+  // Réduction générale dégressive unique (RGDU) 2026
+  const Tmin = 0.02, Td = plus50 ? 0.3821 : 0.3781, Pexp = 1.75;
+  let coef = 0;
+  if (B > 0 && B < 3 * P26.SMIC_AN) {
+    const x = 0.5 * (3 * P26.SMIC_AN / B - 1);
+    coef = Tmin + Td * Math.pow(Math.max(x, 0), Pexp);
+    coef = Math.min(coef, Tmin + Td);
+    coef = Math.round(coef * 10000) / 10000;
+  }
+  const rgdu = coef * B;
+  const netPat = brutPat - rgdu;
+  const cout = B + netPat;
+
+  // Part salariale
+  const sal = [
+    ['Vieillesse plafonnée', 0.069 * T1],
+    ['Vieillesse déplafonnée', 0.004 * B],
+    ['Retraite complémentaire Agirc-Arrco', 0.0315 * T1 + 0.0864 * T2],
+    ["Contribution d'équilibre général", 0.0086 * T1 + 0.0108 * T2],
+    ["Contribution d'équilibre technique", B > P ? 0.0014 * (T1 + T2) : 0],
+  ];
+  if (cadre) sal.push(['APEC', 0.00024 * B4]);
+  const assietteCSG = 0.9825 * B4 + Math.max(B - 4 * P, 0) + (cadre ? 0.015 * T1 : 0);
+  sal.push(['CSG', 0.092 * assietteCSG]);
+  sal.push(['CRDS', 0.005 * assietteCSG]);
+  const totSal = sal.reduce((s, l) => s + l[1], 0);
+  const net = B - totSal;
+
+  return { brut: B, pat, brutPat, coef, rgdu, netPat, cout, sal, totSal, net,
+           tauxPatEffectif: B ? netPat / B : 0, horsSmic: B < P26.SMIC_AN };
+}
+
+// Scénario Lisnard : coût employeur inchangé, net salarié relevé de g (hypothèse)
+function lisnard(res, g) {
+  const netL = res.net * (1 + g);
+  const gainNet = netL - res.net;
+  return { netL, gainNet, coutL: res.cout,
+           partNetAuj: res.net / res.cout, partNetL: netL / res.cout };
+}
+
+// Heures supplémentaires : aujourd'hui 25 % + charges patronales vs Lisnard 10 % sans charges patronales
+function heuresSup(res, hSemaine, semaines, effectif) {
+  const H = hSemaine * semaines;
+  const tx = res.brut / P26.HEURES_AN;
+  const moins20 = effectif === '1-10' || effectif === '11-19';
+  const brutAuj = tx * 1.25 * H;
+  const coutAuj = brutAuj * (1 + res.tauxPatEffectif) - (moins20 ? 1.5 * H : 0);
+  const brutL = tx * 1.10 * H;
+  const coutL = brutL;
+  return { H, tx, brutAuj, coutAuj, brutL, coutL,
+           gainEmployeur: coutAuj - coutL, ecartSalarie: brutAuj - brutL };
+}
+
+
+
+// Netto, la mascotte de Plus de NEt : un hamster aux joues pleines de pièces
+// puff : 0 = joues normales, 1 = joues pleines
+function nettoSVG(puff, opts){
+  opts = opts || {};
+  const p = Math.max(0, Math.min(1, puff || 0));
+  const N = '#212B67', FUR = '#E9B872', FUR2 = '#D9A158', CREAM = '#FFF4E0', PINK = '#F3A7A0', GOLD = '#C3A756', GOLD2 = '#8E7426', GOLDL = '#E6CE85';
+  const cr = 20 + 9 * p, cy = 23 + 6 * p, cx = 44 + 2 * p;   // rayon et position des joues
+  const coinsInCheek = p > 0.5;
+  const sw = 3.2;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${opts.viewBox || '0 0 200 210'}" ${opts.attrs || ''}>
+  <g stroke="${N}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round">
+    <!-- pieds -->
+    <ellipse cx="70" cy="196" rx="17" ry="8" fill="${PINK}"/>
+    <ellipse cx="130" cy="196" rx="17" ry="8" fill="${PINK}"/>
+    <!-- corps -->
+    <path d="M100 66 C150 66 176 112 172 150 C168 186 138 200 100 200 C62 200 32 186 28 150 C24 112 50 66 100 66 Z" fill="${FUR}"/>
+    <ellipse cx="100" cy="158" rx="46" ry="38" fill="${CREAM}" stroke="none"/>
+    <!-- oreilles -->
+    <circle cx="52" cy="40" r="20" fill="${FUR}"/>
+    <circle cx="52" cy="40" r="10" fill="${PINK}" stroke="none"/>
+    <circle cx="148" cy="40" r="20" fill="${FUR}"/>
+    <circle cx="148" cy="40" r="10" fill="${PINK}" stroke="none"/>
+    <!-- tête -->
+    <ellipse cx="100" cy="82" rx="64" ry="54" fill="${FUR}"/>
+    <path d="M100 40 C106 50 106 58 100 64 C94 58 94 50 100 40 Z" fill="${FUR2}" stroke="none"/>
+    <!-- joues -->
+    <g>
+      <ellipse cx="${100 - cx - 6}" cy="${104 + 3*p}" rx="${cr + 4}" ry="${cy}" fill="${CREAM}"/>
+      <ellipse cx="${100 + cx + 6}" cy="${104 + 3*p}" rx="${cr + 4}" ry="${cy}" fill="${CREAM}"/>
+      ${coinsInCheek ? `
+      <circle cx="${100 - cx - 14}" cy="${101 + 3*p}" r="7" fill="${GOLD}" stroke="${GOLD2}" stroke-width="2" opacity="${(p-0.5)*2}"/>
+      <circle cx="${100 + cx + 14}" cy="${101 + 3*p}" r="7" fill="${GOLD}" stroke="${GOLD2}" stroke-width="2" opacity="${(p-0.5)*2}"/>` : ''}
+      <ellipse cx="${100 - cx - 2}" cy="${112 + 3*p}" rx="9" ry="6" fill="${PINK}" stroke="none" opacity=".75"/>
+      <ellipse cx="${100 + cx + 2}" cy="${112 + 3*p}" rx="9" ry="6" fill="${PINK}" stroke="none" opacity=".75"/>
+    </g>
+    <!-- museau -->
+    <ellipse cx="100" cy="102" rx="24" ry="18" fill="${CREAM}"/>
+    <!-- yeux -->
+    ${opts.blink ? `
+    <path d="M70 82 Q78 88 86 82" fill="none" stroke-width="3.4"/>
+    <path d="M114 82 Q122 88 130 82" fill="none" stroke-width="3.4"/>` : `
+    <ellipse cx="78" cy="80" rx="8" ry="9.5" fill="${N}" stroke="none"/>
+    <ellipse cx="122" cy="80" rx="8" ry="9.5" fill="${N}" stroke="none"/>
+    <circle cx="81" cy="76" r="3.2" fill="#fff" stroke="none"/>
+    <circle cx="125" cy="76" r="3.2" fill="#fff" stroke="none"/>
+    <circle cx="76" cy="84" r="1.4" fill="#fff" stroke="none"/>
+    <circle cx="120" cy="84" r="1.4" fill="#fff" stroke="none"/>`}
+    <!-- nez, bouche, dents -->
+    <path d="M94 93 Q100 89 106 93 Q103 99 100 99 Q97 99 94 93 Z" fill="${PINK}"/>
+    ${(opts.mouth || 0) > 0.05 ? `
+    <path d="M100 100 L100 103" fill="none" stroke-width="2.6"/>
+    <ellipse cx="100" cy="${108 + 3*opts.mouth}" rx="${7 + 3*opts.mouth}" ry="${3 + 6*opts.mouth}" fill="#7A2E3A"/>
+    <rect x="96" y="${103.5}" width="8" height="5" rx="1.2" fill="#fff" stroke-width="1.8"/>` : `
+    <path d="M100 100 L100 104 M91 104 Q95.5 109 100 104 Q104.5 109 109 104" fill="none" stroke-width="2.6"/>
+    <rect x="96" y="106" width="8" height="7" rx="1.5" fill="#fff" stroke-width="2.2"/>
+    <line x1="100" y1="106" x2="100" y2="113" stroke-width="1.6"/>`}
+    <!-- foulard bleu nuit -->
+    <path d="M58 124 Q100 142 142 124 L138 136 Q100 154 62 136 Z" fill="${N}"/>
+    <circle cx="100" cy="140" r="5" fill="${GOLD}" stroke="${GOLD2}" stroke-width="2"/>
+    <!-- pièce tenue dans les pattes -->
+    <circle cx="100" cy="166" r="25" fill="${GOLD}" stroke="${GOLD2}" stroke-width="3.4"/>
+    <circle cx="100" cy="166" r="18" fill="none" stroke="${GOLDL}" stroke-width="2.4"/>
+    <text x="100" y="175.5" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="800" font-size="25" fill="${N}" stroke="none">€</text>
+    <!-- pattes -->
+    <ellipse cx="74" cy="160" rx="11" ry="9" fill="${FUR}" transform="rotate(-20 74 160)"/>
+    <ellipse cx="126" cy="160" rx="11" ry="9" fill="${FUR}" transform="rotate(20 126 160)"/>
+  </g>
+</svg>`;
+}
+
+
+// Moteur des vidéos de Netto (9:16), utilisé par le Studio et par la fabrication en lot
+const NettoRender = (function(){
+  const W = 1080, H = 1920, DURATION = 9;
+  const NAVY = '#212B67', GOLD = '#C3A756', CREAM = '#F9F4E1', F = '"Plus Jakarta Sans", system-ui, sans-serif';
+  const imgs = { n: [], b: [], m: [] };
+  let readyP = null;
+  function load(svg){ return new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); }); }
+  function ready(){
+    if (readyP) return readyP;
+    const jobs = [];
+    for (let k = 0; k <= 10; k++) {
+      jobs.push(load(nettoSVG(k/10)).then(i => imgs.n[k] = i));
+      jobs.push(load(nettoSVG(k/10, { blink: true })).then(i => imgs.b[k] = i));
+    }
+    for (let k = 0; k <= 4; k++) jobs.push(load(nettoSVG(0.2, { mouth: k/4 })).then(i => imgs.m[k] = i));
+    const fonts = ['800 80px', '700 40px', '600 30px', '400 30px'].map(f => document.fonts ? document.fonts.load(f + ' "Plus Jakarta Sans"').catch(() => {}) : null);
+    readyP = Promise.all(jobs.concat(fonts));
+    return readyP;
+  }
+  const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+  const ease = x => 1 - Math.pow(1 - clamp(x, 0, 1), 3);
+  const back = x => { x = clamp(x, 0, 1); const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+  const eur = v => Math.round(v).toLocaleString('fr-FR').replace(/[\u202f\u00a0 ]/g, '\u00a0') + '\u00a0€';
+  function rr(ctx, x, y, w, h, r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+  function wrap(ctx, text, maxW){
+    const words = text.split(/ +/), lines = []; let cur = '';
+    words.forEach(w => { const t = cur ? cur + ' ' + w : w; if (ctx.measureText(t).width > maxW && cur) { lines.push(cur); cur = w; } else cur = t; });
+    if (cur) lines.push(cur); return lines;
+  }
+  function compute(c){
+    const r = computeCost(c.brutM * 12, { cadre: c.cadre, effectif: c.eff });
+    const L = lisnard(r, c.g);
+    return { r, L, netA: r.net/12, netL: L.netL/12, gain: L.gainNet/12, cout: r.cout/12 };
+  }
+
+  function draw(ctx, c, t){
+    const d = compute(c), emp = c.tpl === 'emp', rep = c.tpl === 'rep';
+    // fond
+    ctx.fillStyle = NAVY; ctx.fillRect(0, 0, W, H);
+    const g1 = ctx.createRadialGradient(980, 300, 10, 980, 300, 700); g1.addColorStop(0, 'rgba(195,167,86,.35)'); g1.addColorStop(1, 'rgba(195,167,86,0)');
+    ctx.fillStyle = g1; ctx.fillRect(0, 0, W, H);
+    const g2 = ctx.createRadialGradient(80, 1800, 10, 80, 1800, 800); g2.addColorStop(0, 'rgba(195,167,86,.2)'); g2.addColorStop(1, 'rgba(195,167,86,0)');
+    ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H);
+    ctx.textBaseline = 'alphabetic';
+
+    // logo
+    ctx.textAlign = 'left'; ctx.font = '800 44px ' + F;
+    let x = 70; [['Plus de ', '#fff'], ['NE', GOLD], ['t', '#fff']].forEach(([s, col]) => { ctx.fillStyle = col; ctx.fillText(s, x, 205); x += ctx.measureText(s).width; });
+
+    // accroche ou commentaire
+    const a0 = ease(t / 0.45);
+    ctx.save(); ctx.globalAlpha = a0; ctx.translate(0, (1 - a0) * 30);
+    if (rep) {
+      const pseudo = c.pseudo ? (c.pseudo.startsWith('@') ? c.pseudo : '@' + c.pseudo) : '';
+      ctx.font = '700 50px ' + F;
+      const lines = wrap(ctx, c.comment || ('Et moi à ' + eur(c.brutM) + ' brut ?'), 760).slice(0, 3);
+      const bh = 110 + lines.length * 64;
+      rr(ctx, 70, 260, 860, bh, 34); ctx.fillStyle = '#fff'; ctx.fill();
+      ctx.beginPath(); ctx.moveTo(130, 260 + bh); ctx.lineTo(180, 260 + bh); ctx.lineTo(120, 260 + bh + 40); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#7B7A86'; ctx.font = '600 30px ' + F; ctx.fillText('Réponse à ' + (pseudo || 'ton commentaire'), 110, 318);
+      ctx.fillStyle = NAVY; ctx.font = '700 50px ' + F;
+      lines.forEach((l, i) => ctx.fillText(l, 110, 390 + i * 64));
+    } else {
+      const hook = c.hook || (emp ? 'Chef d’entreprise ? Ton salarié à ' + eur(c.brutM) + ' brut…' : eur(c.brutM) + ' brut par mois ? Regarde ce que Netto a trouvé.');
+      ctx.fillStyle = '#fff'; ctx.font = '800 78px ' + F;
+      wrap(ctx, hook, 900).slice(0, 3).forEach((l, i) => ctx.fillText(l, 70, 330 + i * 92));
+    }
+    ctx.restore();
+
+    // Netto
+    const puffK = ease((t - 3.4) / 0.9);
+    const blink = (t > 1.55 && t < 1.7) || (t > 5.3 && t < 5.45) || (t > 7.8 && t < 7.95);
+    const set = blink ? imgs.b : imgs.n, img = set[Math.round(puffK * 10)];
+    const hop = (t > 3.4 && t < 4.2) ? Math.sin((t - 3.4) / 0.8 * Math.PI) * 40 : Math.sin(t * 2.2) * 5;
+    const nIn = back((t - 0.25) / 0.6);
+    if (img) {
+      const w = 330 * nIn, h = 347 * nIn;
+      ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowBlur = 40; ctx.shadowOffsetY = 16;
+      ctx.drawImage(img, W/2 - w/2, 880 - h - hop, w, h); ctx.restore();
+    }
+    // bulle « Joues pleines ! »
+    const bub = back((t - 4.1) / 0.4);
+    if (t > 4.1) {
+      ctx.save(); ctx.translate(690, 560); ctx.scale(bub, bub);
+      rr(ctx, 0, 0, 270, 84, 26); ctx.fillStyle = '#fff'; ctx.fill();
+      ctx.beginPath(); ctx.moveTo(30, 84); ctx.lineTo(60, 84); ctx.lineTo(14, 120); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = NAVY; ctx.font = '800 36px ' + F; ctx.textAlign = 'center'; ctx.fillText('Joues pleines !', 135, 55);
+      ctx.restore(); ctx.textAlign = 'left';
+    }
+
+    // boîtes avant / après
+    const bx = 70, bw = 410, by = 920, bh = 230, gap = 40;
+    const aA = ease((t - 1.2) / 0.4), aB = ease((t - 2.8) / 0.4);
+    const cA = ease((t - 1.3) / 1.1), cB = ease((t - 2.9) / 1.2);
+    if (emp && t > 0.9) {
+      const ae = ease((t - 0.9) / 0.4);
+      ctx.globalAlpha = ae; ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.font = '600 36px ' + F;
+      ctx.fillText('Il te coûte ' + eur(d.cout) + ' par mois.', 70, 905 - 0);
+      ctx.globalAlpha = 1;
+    }
+    const by2 = emp ? by + 20 : by;
+    ctx.save(); ctx.globalAlpha = aA; ctx.translate(0, (1 - aA) * 40);
+    rr(ctx, bx, by2, bw, bh, 32); ctx.fillStyle = 'rgba(255,255,255,.1)'; ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.75)'; ctx.font = '800 28px ' + F; ctx.fillText(emp ? 'IL TOUCHE AUJOURD’HUI' : 'AUJOURD’HUI', bx + 34, by2 + 60);
+    ctx.fillStyle = '#fff'; ctx.font = '800 76px ' + F; ctx.fillText(eur(d.netA * cA), bx + 34, by2 + 150);
+    ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.font = '600 28px ' + F; ctx.fillText('nets par mois', bx + 34, by2 + 196);
+    if (t > 3.0) { ctx.strokeStyle = GOLD; ctx.lineWidth = 6; const sw = ease((t - 4.3) / 0.4); ctx.beginPath(); ctx.moveTo(bx + 30, by2 + 126); ctx.lineTo(bx + 30 + 340 * sw, by2 + 126); ctx.stroke(); }
+    ctx.restore();
+    ctx.save(); ctx.globalAlpha = aB; ctx.translate(0, (1 - aB) * 40);
+    rr(ctx, bx + bw + gap, by2, bw, bh, 32); ctx.fillStyle = GOLD; ctx.fill();
+    ctx.fillStyle = 'rgba(33,43,103,.8)'; ctx.font = '800 28px ' + F; ctx.fillText('AVEC DAVID LISNARD', bx + bw + gap + 34, by2 + 60);
+    ctx.fillStyle = NAVY; ctx.font = '800 76px ' + F; ctx.fillText(eur(d.netA + (d.netL - d.netA) * cB), bx + bw + gap + 34, by2 + 150);
+    ctx.fillStyle = 'rgba(33,43,103,.75)'; ctx.font = '600 28px ' + F; ctx.fillText('nets par mois', bx + bw + gap + 34, by2 + 196);
+    ctx.restore();
+
+    // gain
+    if (t > 4.3) {
+      const s = back((t - 4.3) / 0.5);
+      ctx.save(); ctx.translate(W/2, 1300); ctx.scale(s, s); ctx.textAlign = 'center';
+      ctx.fillStyle = GOLD; ctx.font = '800 150px ' + F; ctx.fillText('+' + eur(d.gain), 0, 0);
+      ctx.restore(); ctx.textAlign = 'center';
+      const a = ease((t - 4.7) / 0.4); ctx.globalAlpha = a;
+      ctx.fillStyle = '#fff'; ctx.font = '700 40px ' + F; ctx.fillText(emp ? 'nets en plus par mois pour lui' : 'nets en plus par mois', W/2, 1365);
+      ctx.fillStyle = 'rgba(255,255,255,.75)'; ctx.font = '500 32px ' + F; ctx.fillText(emp ? 'sans un euro de plus pour toi' : 'sans coûter un centime de plus à ton patron', W/2, 1412);
+      ctx.globalAlpha = 1; ctx.textAlign = 'left';
+    }
+    // appel à l'action
+    if (t > 5.8) {
+      const s = back((t - 5.8) / 0.45);
+      ctx.save(); ctx.translate(W/2, 1478); ctx.scale(s, s);
+      rr(ctx, -400, -42, 800, 84, 42); ctx.fillStyle = CREAM; ctx.fill();
+      ctx.fillStyle = NAVY; ctx.font = '800 38px ' + F; ctx.textAlign = 'center';
+      ctx.fillText((emp ? 'Et tes salariés ?' : 'Et toi, combien ?') + '  ·  plusdenet.fr', 0, 13);
+      ctx.restore(); ctx.textAlign = 'left';
+    }
+    // mention
+    ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.font = '500 24px ' + F; ctx.textAlign = 'center';
+    ctx.fillText('Simulation, hypothèses sur plusdenet.fr', W/2, 1550);
+    ctx.textAlign = 'left';
+  }
+
+  function videoType(){
+    if (!window.MediaRecorder) return null;
+    for (const t of ['video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm']) if (MediaRecorder.isTypeSupported(t)) return t;
+    return null;
+  }
+  async function record(c){
+    const type = videoType(); if (!type) return null;
+    await ready();
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const ctx = cv.getContext('2d');
+    draw(ctx, c, 0);
+    const rec = new MediaRecorder(cv.captureStream(30), { mimeType: type, videoBitsPerSecond: 6000000 });
+    const chunks = []; rec.ondataavailable = e => e.data.size && chunks.push(e.data);
+    const done = new Promise(r => rec.onstop = r);
+    rec.start(100);
+    const t0 = performance.now();
+    await new Promise(res => { const step = now => { const t = (now - t0) / 1000; draw(ctx, c, Math.min(t, DURATION)); if (t < DURATION + 0.3) requestAnimationFrame(step); else res(); }; requestAnimationFrame(step); });
+    rec.stop(); await done;
+    return new Blob(chunks, { type: type.split(';')[0] });
+  }
+  return { ready, draw, record, compute, DURATION, W, H };
+})();
+
+(function(){
+  const $ = id => document.getElementById(id);
+  let tpl = 'calc';
+  function brut(){ const n = parseInt(($('brut').value||'').replace(/[^\d]/g,''),10); return isNaN(n) ? 0 : n; }
+  function cfg(){
+    return { tpl, brutM: brut(), cadre: $('cadre').value === '1', eff: $('eff').value, g: parseFloat($('scen').value),
+             hook: $('hook').value.trim(), pseudo: $('pseudo').value.trim(), comment: $('comment').value.trim() };
+  }
+  $('tpl').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    tpl = b.dataset.t; [...$('tpl').children].forEach(x => x.classList.toggle('on', x === b));
+    document.body.className = 't-' + tpl; restart();
+  });
+  $('brut').addEventListener('input', e => { const n = brut(); e.target.value = n ? n.toLocaleString('fr-FR') : ''; restart(); });
+  ['scen','cadre','eff','hook','pseudo','comment'].forEach(id => $(id).addEventListener('input', restart));
+
+  // Aperçu en boucle
+  const ctx = $('cv').getContext('2d');
+  let t0 = performance.now(), raf = 0, recording = false;
+  function restart(){ t0 = performance.now(); }
+  async function loop(){
+    await NettoRender.ready();
+    const tick = now => {
+      if (!recording) { const t = ((now - t0) / 1000) % (NettoRender.DURATION + 1); NettoRender.draw(ctx, cfg(), t); }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+  }
+  loop();
+  $('replay').addEventListener('click', restart);
+
+  function fileName(ext){ const c = cfg(); return 'netto-' + c.tpl + '-' + c.brutM + '.' + ext; }
+  function download(blob, name){ const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000); }
+  let ready = null;
+  $('go').addEventListener('click', async () => {
+    const b = $('go');
+    if (ready) { // second appui : partage (geste utilisateur frais)
+      const f = new File([ready], fileName(ready.type.includes('mp4') ? 'mp4' : 'webm'), { type: ready.type });
+      try { if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f] }); } else download(ready, f.name); } catch(e) {}
+      ready = null; b.textContent = 'Créer la vidéo'; return;
+    }
+    b.disabled = true; b.textContent = 'Création… (9 s)'; recording = true;
+    const v = await NettoRender.record(cfg());
+    recording = false; b.disabled = false;
+    if (!v) { $('status').textContent = 'Ce navigateur ne sait pas créer de vidéo. Essaie avec Chrome ou Safari à jour.'; b.textContent = 'Créer la vidéo'; return; }
+    ready = v;
+    if (navigator.canShare) { b.textContent = 'Vidéo prête : partager'; $('status').textContent = 'Touche le bouton pour l’envoyer vers TikTok ou Instagram.'; }
+    else { download(v, fileName(v.type.includes('mp4') ? 'mp4' : 'webm')); ready = null; b.textContent = 'Créer la vidéo'; $('status').textContent = 'Vidéo téléchargée.'; }
+  });
+  $('dlImg').addEventListener('click', async () => {
+    await NettoRender.ready();
+    const c = document.createElement('canvas'); c.width = 1080; c.height = 1920;
+    NettoRender.draw(c.getContext('2d'), cfg(), NettoRender.DURATION);
+    c.toBlob(bl => download(bl, fileName('png')), 'image/png');
+  });
+})();
+</script>
+</body>
+</html>
