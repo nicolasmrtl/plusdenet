@@ -273,6 +273,15 @@ body.mode-sal .only-emp,body.mode-emp .only-sal{display:none!important}
 .sh-opt{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted);margin:6px 0 12px}
 .sh-opt input{width:18px;height:18px;accent-color:var(--brand)}
 .sh-main{width:100%;border:0;cursor:pointer;background:var(--brand);color:#fff;font:800 16px var(--font-title);padding:15px;border-radius:14px}
+.sh-social{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.sh-ig,.sh-tt{display:flex;align-items:center;gap:10px;text-align:left;border:0;cursor:pointer;color:#fff;border-radius:16px;padding:14px 12px;font-family:var(--font-body)}
+.sh-ig{background:linear-gradient(45deg,#F58529,#DD2A7B 45%,#8134AF 75%,#515BD4)}
+.sh-tt{background:#000;box-shadow:inset 3px 0 0 #25F4EE,inset -3px 0 0 #FE2C55}
+.sh-ig b,.sh-tt b{display:block;font:800 15px var(--font-title)}
+.sh-ig small,.sh-tt small{display:block;font-size:11px;opacity:.85;margin-top:2px}
+.sh-ig .ico,.sh-tt .ico{font-size:24px;line-height:1}
+.sh-tt.ready{animation:fabPulse 1.2s ease infinite}
+.sh-tt:disabled{opacity:.7}
 .sh-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
 .sh-btn{display:flex;align-items:center;justify-content:center;text-decoration:none;border:0;cursor:pointer;font:700 14px var(--font-body);padding:12px 6px;border-radius:12px;background:var(--bg);color:var(--brand)}
 .sh-btn.wa{background:#25D366;color:#fff}.sh-btn.fb{background:#1877F2;color:#fff}.sh-btn.x{background:#000;color:#fff}.sh-btn.li{background:#0A66C2;color:#fff}.sh-btn.tg{background:#229ED9;color:#fff}
@@ -485,7 +494,11 @@ footer a{color:#fff}
     <div class="sheet-head"><h3 id="shTitle">Partagez votre résultat</h3><button class="sheet-x" data-close aria-label="Fermer">×</button></div>
     <div class="sh-prev"><img id="shImg" alt="Aperçu de l'image à partager"></div>
     <label class="sh-opt"><input type="checkbox" id="shSalary"> <span>Afficher le salaire sur l'image et dans le lien</span></label>
-    <button class="sh-main" id="shNative">Partager l'image</button>
+    <div class="sh-social">
+      <button class="sh-ig" id="shIg"><span class="ico">◎</span><span><b>Story Instagram</b><small>Image plein écran</small></span></button>
+      <button class="sh-tt" id="shTt"><span class="ico">♪</span><span><b id="shTtB">TikTok</b><small id="shTtS">Vidéo de 5 secondes</small></span></button>
+    </div>
+    <button class="sh-main" id="shNative">Autres applis (image)</button>
     <div class="sh-grid">
       <a id="shWa" target="_blank" rel="noopener" class="sh-btn wa">WhatsApp</a>
       <a id="shFb" target="_blank" rel="noopener" class="sh-btn fb">Facebook</a>
@@ -496,9 +509,9 @@ footer a{color:#fff}
     </div>
     <div class="sh-dl">
       <button id="shDlImg">Télécharger l'image</button>
-      <button id="shDlVid">Créer la mini-vidéo</button>
+      <button id="shDlVid">Télécharger la vidéo</button>
     </div>
-    <p class="sh-hint" id="shHint">Instagram et TikTok&nbsp;: téléchargez l'image ou la vidéo, puis publiez-la en story ou en post.</p>
+    <p class="sh-hint" id="shHint"></p>
   </div>
 </div>
 
@@ -806,12 +819,14 @@ function heuresSup(res, hSemaine, semaines, effectif) {
   function ease(t){ return 1 - Math.pow(1 - Math.min(Math.max(t,0),1), 3); }
 
   // Carte 1080 x 1350 ; t de 0 à 1 pour l'animation
-  function drawCard(ctx, s, withSalary, t){
+  function drawCard(ctx, s, withSalary, t, noBg){
     const W = 1080, H = 1350, emp = s.mode === 'emp';
     const NAVY = '#212B67', GOLD = '#C3A756', CREAM = '#F9F4E1';
+    if (!noBg) {
     ctx.fillStyle = NAVY; ctx.fillRect(0,0,W,H);
     const gr = ctx.createRadialGradient(W-80,90,10,W-80,90,520); gr.addColorStop(0,'rgba(195,167,86,.38)'); gr.addColorStop(1,'rgba(195,167,86,0)');
     ctx.fillStyle = gr; ctx.fillRect(0,0,W,H);
+    }
     ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
     // logo
     ctx.font = '800 58px ' + FONT;
@@ -868,10 +883,22 @@ function heuresSup(res, hSemaine, semaines, effectif) {
     ctx.textAlign = 'left'; ctx.globalAlpha = 1;
   }
   async function fontsReady(){ try { await Promise.all(['800 60px','700 40px','600 30px','400 30px'].map(f => document.fonts.load(f + ' "Plus Jakarta Sans"'))); } catch(e){} }
-  function newCanvas(){ const c = document.createElement('canvas'); c.width = 1080; c.height = 1350; return c; }
-  async function makeImage(s, withSalary){
+  const FMT = { post:[1080,1350], story:[1080,1920] };
+  function newCanvas(f){ const c = document.createElement('canvas'); c.width = FMT[f][0]; c.height = FMT[f][1]; return c; }
+  // Story 9:16 : la carte est centrée, en dehors des zones masquées par Instagram et TikTok
+  function drawFrame(ctx, f, s, ws, t){
+    if (f === 'post') return drawCard(ctx, s, ws, t);
+    ctx.fillStyle = '#212B67'; ctx.fillRect(0,0,1080,1920);
+    const g1 = ctx.createRadialGradient(1000,330,10,1000,330,620); g1.addColorStop(0,'rgba(195,167,86,.38)'); g1.addColorStop(1,'rgba(195,167,86,0)');
+    ctx.fillStyle = g1; ctx.fillRect(0,0,1080,1920);
+    const g2 = ctx.createRadialGradient(60,1900,10,60,1900,700); g2.addColorStop(0,'rgba(195,167,86,.22)'); g2.addColorStop(1,'rgba(195,167,86,0)');
+    ctx.fillStyle = g2; ctx.fillRect(0,0,1080,1920);
+    ctx.save(); ctx.translate(0, 270); drawCard(ctx, s, ws, t, true); ctx.restore();
+  }
+  async function makeImage(s, withSalary, f){
+    f = f || 'post';
     await fontsReady();
-    const c = newCanvas(); drawCard(c.getContext('2d'), s, withSalary, 1);
+    const c = newCanvas(f); drawFrame(c.getContext('2d'), f, s, withSalary, 1);
     return new Promise(res => c.toBlob(b => res(b), 'image/png'));
   }
   function videoType(){
@@ -879,11 +906,12 @@ function heuresSup(res, hSemaine, semaines, effectif) {
     for (const t of ['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm']) if (MediaRecorder.isTypeSupported(t)) return t;
     return null;
   }
-  async function makeVideo(s, withSalary){
+  async function makeVideo(s, withSalary, f){
+    f = f || 'story';
     const type = videoType(); if (!type) return null;
     await fontsReady();
-    const c = newCanvas(), ctx = c.getContext('2d');
-    drawCard(ctx, s, withSalary, 0);
+    const c = newCanvas(f), ctx = c.getContext('2d');
+    drawFrame(ctx, f, s, withSalary, 0);
     const stream = c.captureStream(30);
     const rec = new MediaRecorder(stream, { mimeType: type, videoBitsPerSecond: 5000000 });
     const chunks = []; rec.ondataavailable = e => e.data.size && chunks.push(e.data);
@@ -893,7 +921,7 @@ function heuresSup(res, hSemaine, semaines, effectif) {
     await new Promise(res => {
       const step = now => {
         const el = now - t0;
-        drawCard(ctx, s, withSalary, Math.min(el / D, 1));
+        drawFrame(ctx, f, s, withSalary, Math.min(el / D, 1));
         if (el < D + HOLD) requestAnimationFrame(step); else res();
       };
       requestAnimationFrame(step);
@@ -915,14 +943,16 @@ function heuresSup(res, hSemaine, semaines, effectif) {
     $('shX').href = 'https://twitter.com/intent/tweet?text=' + e(txt) + '&url=' + e(url);
     $('shLi').href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + e(url);
     $('shTg').href = 'https://t.me/share/url?url=' + e(url) + '&text=' + e(txt);
-    const blob = await makeImage(s, ws);
+    const blob = await makeImage(s, ws, 'post');
+    const story = await makeImage(s, ws, 'story');
     if ($('shImg').dataset.u) URL.revokeObjectURL($('shImg').dataset.u);
     const u = URL.createObjectURL(blob); $('shImg').src = u; $('shImg').dataset.u = u;
-    last = { s, ws, url, txt, blob };
+    last = { s, ws, url, txt, blob, story, video: null };
+    resetTt();
   }
   function openSheet(){
     $('sheet').hidden = false; document.body.style.overflow = 'hidden';
-    hint('Instagram et TikTok : téléchargez l’image ou la vidéo, puis publiez-la en story ou en post.');
+    hint(canFiles() ? 'Story Instagram : choisissez Instagram puis « Story » dans le menu. Ajoutez ensuite le sticker « Lien » vers plusdenet.fr.' : 'Sur ordinateur, l’image ou la vidéo se télécharge : publiez-la ensuite depuis votre téléphone.');
     refreshSheet();
   }
   function closeSheet(){ $('sheet').hidden = true; document.body.style.overflow = ''; }
@@ -946,19 +976,44 @@ function heuresSup(res, hSemaine, semaines, effectif) {
     catch(e) { prompt('Copiez ce lien :', last.url); }
     setTimeout(() => $('shCopy').textContent = 'Copier le lien', 2000);
   });
-  $('shDlImg').addEventListener('click', () => { if (last) { download(last.blob, 'plusdenet.png'); hint('Image téléchargée (format 4:5, idéal pour Instagram, WhatsApp et LinkedIn).'); } });
+  $('shDlImg').addEventListener('click', () => { if (last) { download(last.blob, 'plusdenet.png'); hint('Image téléchargée (format 4:5, pour les posts Instagram, Facebook, LinkedIn et WhatsApp).'); } });
+
+  function canFiles(){ try { return !!(navigator.canShare && navigator.canShare({ files: [new File([new Blob(['x'],{type:'image/png'})], 'x.png', { type: 'image/png' })] })); } catch(e){ return false; } }
+  function extOf(v){ return v.type.includes('mp4') ? 'mp4' : 'webm'; }
+  async function shareFile(blob, name){
+    const file = new File([blob], name, { type: blob.type });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file] }); } catch(e){} return true; }
+    download(blob, name); return false;
+  }
+  $('shIg').addEventListener('click', async () => {
+    if (!last) return;
+    const shared = await shareFile(last.story, 'plusdenet-story.png');
+    if (!shared) hint('Image story téléchargée (format 9:16). Publiez-la en story depuis votre téléphone, avec le sticker « Lien » vers plusdenet.fr.');
+  });
+  function resetTt(){ const b = $('shTt'); b.classList.remove('ready'); b.disabled = false; $('shTtB').textContent = 'TikTok'; $('shTtS').textContent = 'Vidéo de 5 secondes'; }
+  async function ensureVideo(){
+    if (last.video) return last.video;
+    const b = $('shTt'), d = $('shDlVid'); b.disabled = true; d.disabled = true;
+    $('shTtB').textContent = 'Création…'; $('shTtS').textContent = 'environ 5 secondes';
+    const v = await makeVideo(last.s, last.ws, 'story');
+    b.disabled = false; d.disabled = false;
+    last.video = v; return v;
+  }
+  $('shTt').addEventListener('click', async () => {
+    if (!last) return;
+    if (!last.video) {
+      const v = await ensureVideo();
+      if (!v) { resetTt(); hint('Votre navigateur ne sait pas créer de vidéo. Utilisez la story Instagram en image.'); return; }
+      if (canFiles()) { $('shTt').classList.add('ready'); $('shTtB').textContent = 'Vidéo prête'; $('shTtS').textContent = 'Touchez pour ouvrir TikTok'; hint('Touchez « Vidéo prête », puis choisissez TikTok (ou Instagram pour un réel ou une story).'); return; }
+    }
+    const shared = await shareFile(last.video, 'plusdenet.' + extOf(last.video));
+    if (!shared) hint('Vidéo téléchargée (9:16, 5 secondes). Publiez-la sur TikTok ou en réel depuis votre téléphone.');
+  });
   $('shDlVid').addEventListener('click', async () => {
     if (!last) return;
-    const btn = $('shDlVid'); btn.disabled = true; btn.textContent = 'Vidéo en cours…';
-    const v = await makeVideo(last.s, last.ws);
-    btn.disabled = false; btn.textContent = 'Créer la mini-vidéo';
+    const v = await ensureVideo(); resetTt();
     if (!v) { hint('Votre navigateur ne sait pas créer de vidéo. Partagez plutôt l’image.'); return; }
-    const ext = v.type.includes('mp4') ? 'mp4' : 'webm';
-    const file = new File([v], 'plusdenet.' + ext, { type: v.type });
-    try {
-      if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text: last.txt + ' ' + last.url }); return; }
-    } catch(e) { return; }
-    download(v, 'plusdenet.' + ext); hint('Vidéo téléchargée (5 secondes). Publiez-la en story ou en réel.');
+    download(v, 'plusdenet.' + extOf(v)); hint('Vidéo téléchargée (9:16, 5 secondes), prête pour les stories, les réels et TikTok.');
   });
 
   // Ouvre une simulation partagée : ?b=30000&c=0&e=11-19&g=0.1&h=4
