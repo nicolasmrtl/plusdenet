@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Plus de NEt | Le simulateur salariés et employeurs</title>
-<meta name="description" content="Employeurs : entrez le salaire brut annuel que vous versez. Votre coût total en 2026, ce qui revient à votre salarié, et ce qui change avec le projet de David Lisnard.">
+<title>Plus de NEt | Combien de net en plus sur votre fiche de paie ?</title>
+<meta name="description" content="Entrez votre salaire brut : combien de net en plus sur votre fiche de paie avec le projet de David Lisnard. Version chef d'entreprise disponible.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans@5/latin-400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans@5/latin-600.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans@5/latin-800.css">
@@ -210,7 +210,9 @@ tr.red td{color:var(--good)}
 
 /* ===== Choix salarié / chef d'entreprise ===== */
 .who-lbl{font-size:13px;font-weight:700;opacity:.8;margin-bottom:8px}
-.who{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:26px}
+.who{display:grid;grid-template-columns:1.35fr 1fr;gap:10px;margin-bottom:26px}
+.who button[data-m=emp]:not(.on) b{font-size:clamp(15px,3.8vw,18px)}
+.who button[data-m=emp]:not(.on){opacity:.85}
 .who button{font-family:var(--font-body);text-align:left;cursor:pointer;border-radius:18px;padding:14px 16px;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.18);color:#fff;transition:all .2s}
 .who button b{display:block;font-family:var(--font-title);font-weight:800;font-size:clamp(17px,4.4vw,22px);line-height:1.15}
 .who button span{display:block;font-size:13px;opacity:.75;margin-top:4px}
@@ -227,11 +229,11 @@ footer a{color:#fff}
 .disc{border-top:1px solid rgba(255,255,255,.15);padding-top:12px;margin-top:8px}
 </style>
 </head>
-<body class="mode-emp">
+<body class="mode-sal">
 
 <header class="top">
   <div class="wrap">
-    <div class="mark">Plus de <b class="ne">NE</b>t<span class="tag" data-emp="Le simulateur pour les employeurs" data-sal="Le simulateur pour les salariés">Le simulateur pour les employeurs</span></div>
+    <div class="mark">Plus de <b class="ne">NE</b>t<span class="tag" data-emp="Le simulateur pour les employeurs" data-sal="Le simulateur pour les salariés">Le simulateur pour les salariés</span></div>
   </div>
 </header>
 
@@ -239,8 +241,8 @@ footer a{color:#fff}
   <div class="wrap">
     <div class="who-lbl">Je suis&nbsp;:</div>
     <div class="who" id="who" role="tablist">
-      <button data-m="sal" role="tab"><b>Salarié</b><span>Mon salaire net</span></button>
-      <button data-m="emp" role="tab" class="on"><b>Chef d'entreprise</b><span>Le coût de mon salarié</span></button>
+      <button data-m="sal" role="tab" class="on"><b>Salarié</b><span>Combien je gagne en plus&nbsp;?</span></button>
+      <button data-m="emp" role="tab"><b>Chef d'entreprise</b><span>Le coût de mon salarié</span></button>
     </div>
     <span class="eyebrow" data-emp="Pour les gérants et chefs d'entreprise" data-sal="Pour les salariés">Pour les gérants et chefs d'entreprise</span>
     <h1 data-emp="Employeur&nbsp;: combien vous coûte <em>vraiment</em> votre salarié&nbsp;?" data-sal="Salarié&nbsp;: combien de <em>net en plus</em> sur votre fiche de paie&nbsp;?">Employeur&nbsp;: combien vous coûte <em>vraiment</em> votre salarié&nbsp;?</h1>
@@ -505,7 +507,7 @@ function heuresSup(res, hSemaine, semaines, effectif) {
   const $ = id => document.getElementById(id);
   const eur = v => Math.round(v).toLocaleString('fr-FR') + ' €';
   const pct = v => (v*100).toLocaleString('fr-FR',{maximumFractionDigits:1}) + ' %';
-  const state = { cadre:false, g:0.10, mode:'emp' };
+  const state = { cadre:false, g:0.10, mode:'sal' };
   const prev = {};
   function count(id, to, fmt){
     const el = $(id); const from = prev[id] ?? 0; prev[id] = to;
@@ -637,13 +639,13 @@ function heuresSup(res, hSemaine, semaines, effectif) {
     [...$('who').children].forEach(x => x.classList.toggle('on', x.dataset.m===m));
     $('cCout').classList.toggle('hl', m==='emp');
     $('cNet').classList.toggle('hl', m==='sal');
-    document.title = m==='sal' ? 'Plus de NEt | Le simulateur pour les salariés' : 'Plus de NEt | Le simulateur pour les employeurs';
-    if (push) history.replaceState(null, '', m==='sal' ? '#salarie' : '#employeur');
+    document.title = m==='sal' ? 'Plus de NEt | Combien de net en plus sur votre fiche de paie ?' : 'Plus de NEt | Le simulateur pour les employeurs';
+    if (push) history.replaceState(null, '', m==='sal' ? location.pathname : '#employeur');
     render();
   }
   $('who').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setMode(b.dataset.m, true); });
-  window.addEventListener('hashchange', () => setMode(location.hash==='#salarie' ? 'sal' : 'emp', false));
-  setMode(location.hash==='#salarie' ? 'sal' : 'emp', false);
+  window.addEventListener('hashchange', () => setMode(location.hash==='#employeur' ? 'emp' : 'sal', false));
+  setMode(location.hash==='#employeur' ? 'emp' : 'sal', false);
 })();
 </script>
 </body>
