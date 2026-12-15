@@ -290,6 +290,16 @@ body.mode-sal .only-emp,body.mode-emp .only-sal{display:none!important}
 .sh-hint{font-size:12px;color:var(--muted);margin:10px 0 0}
 footer{padding-bottom:90px}
 
+
+/* ===== Netto, la mascotte ===== */
+.netto-wrap{position:relative;display:flex;justify-content:center;margin:14px 0 -8px}
+.netto{width:128px;height:134px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.25))}
+.netto svg{width:100%;height:100%;display:block}
+.netto.hop{animation:hop .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes hop{0%{transform:translateY(0)}35%{transform:translateY(-14px)}100%{transform:translateY(0)}}
+.netto-bubble{position:absolute;left:calc(50% + 62px);top:6px;background:#fff;color:var(--brand);font:800 13px var(--font-title);padding:7px 11px;border-radius:14px 14px 14px 4px;white-space:nowrap;opacity:0;transform:scale(.6);transform-origin:0 100%;transition:all .3s cubic-bezier(.3,1.6,.5,1)}
+.netto-bubble.on{opacity:1;transform:none}
+
 /* Footer */
 footer{background:var(--brand);color:rgba(255,255,255,.8);font-size:13px;padding:26px 0;margin-top:40px}
 footer h4{color:var(--accent);text-transform:uppercase;letter-spacing:.12em;font-family:var(--font-title);margin:0 0 8px;font-size:14px}
@@ -372,6 +382,7 @@ footer a{color:#fff}
       </div>
     </div>
 
+    <div class="netto-wrap"><div class="netto" id="netto" aria-hidden="true"></div><div class="netto-bubble" id="nettoBubble">Joues pleines&nbsp;!</div></div>
     <div class="delta"><span id="gainM">–</span><small id="gainA">–</small></div>
     <button class="cta-share" data-share>Partager mon résultat</button>
     <div class="same"><span data-emp="Votre coût employeur ne bouge pas&nbsp;:" data-sal="Le coût pour votre employeur ne bouge pas&nbsp;:">Votre coût employeur ne bouge pas&nbsp;:</span> <b id="coutSame">–</b> par mois.</div>
@@ -626,6 +637,70 @@ function heuresSup(res, hSemaine, semaines, effectif) {
 
 
 
+// Netto, la mascotte de Plus de NEt : un hamster aux joues pleines de pièces
+// puff : 0 = joues normales, 1 = joues pleines
+function nettoSVG(puff, opts){
+  opts = opts || {};
+  const p = Math.max(0, Math.min(1, puff || 0));
+  const N = '#212B67', FUR = '#E9B872', FUR2 = '#D9A158', CREAM = '#FFF4E0', PINK = '#F3A7A0', GOLD = '#C3A756', GOLD2 = '#8E7426', GOLDL = '#E6CE85';
+  const cr = 20 + 9 * p, cy = 23 + 6 * p, cx = 44 + 2 * p;   // rayon et position des joues
+  const coinsInCheek = p > 0.5;
+  const sw = 3.2;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 210" ${opts.attrs || ''}>
+  <g stroke="${N}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round">
+    <!-- pieds -->
+    <ellipse cx="70" cy="196" rx="17" ry="8" fill="${PINK}"/>
+    <ellipse cx="130" cy="196" rx="17" ry="8" fill="${PINK}"/>
+    <!-- corps -->
+    <path d="M100 66 C150 66 176 112 172 150 C168 186 138 200 100 200 C62 200 32 186 28 150 C24 112 50 66 100 66 Z" fill="${FUR}"/>
+    <ellipse cx="100" cy="158" rx="46" ry="38" fill="${CREAM}" stroke="none"/>
+    <!-- oreilles -->
+    <circle cx="52" cy="40" r="20" fill="${FUR}"/>
+    <circle cx="52" cy="40" r="10" fill="${PINK}" stroke="none"/>
+    <circle cx="148" cy="40" r="20" fill="${FUR}"/>
+    <circle cx="148" cy="40" r="10" fill="${PINK}" stroke="none"/>
+    <!-- tête -->
+    <ellipse cx="100" cy="82" rx="64" ry="54" fill="${FUR}"/>
+    <path d="M100 40 C106 50 106 58 100 64 C94 58 94 50 100 40 Z" fill="${FUR2}" stroke="none"/>
+    <!-- joues -->
+    <g>
+      <ellipse cx="${100 - cx - 6}" cy="${104 + 3*p}" rx="${cr + 4}" ry="${cy}" fill="${CREAM}"/>
+      <ellipse cx="${100 + cx + 6}" cy="${104 + 3*p}" rx="${cr + 4}" ry="${cy}" fill="${CREAM}"/>
+      ${coinsInCheek ? `
+      <circle cx="${100 - cx - 14}" cy="${101 + 3*p}" r="7" fill="${GOLD}" stroke="${GOLD2}" stroke-width="2" opacity="${(p-0.5)*2}"/>
+      <circle cx="${100 + cx + 14}" cy="${101 + 3*p}" r="7" fill="${GOLD}" stroke="${GOLD2}" stroke-width="2" opacity="${(p-0.5)*2}"/>` : ''}
+      <ellipse cx="${100 - cx - 2}" cy="${112 + 3*p}" rx="9" ry="6" fill="${PINK}" stroke="none" opacity=".75"/>
+      <ellipse cx="${100 + cx + 2}" cy="${112 + 3*p}" rx="9" ry="6" fill="${PINK}" stroke="none" opacity=".75"/>
+    </g>
+    <!-- museau -->
+    <ellipse cx="100" cy="102" rx="24" ry="18" fill="${CREAM}"/>
+    <!-- yeux -->
+    <ellipse cx="78" cy="80" rx="8" ry="9.5" fill="${N}" stroke="none"/>
+    <ellipse cx="122" cy="80" rx="8" ry="9.5" fill="${N}" stroke="none"/>
+    <circle cx="81" cy="76" r="3.2" fill="#fff" stroke="none"/>
+    <circle cx="125" cy="76" r="3.2" fill="#fff" stroke="none"/>
+    <circle cx="76" cy="84" r="1.4" fill="#fff" stroke="none"/>
+    <circle cx="120" cy="84" r="1.4" fill="#fff" stroke="none"/>
+    <!-- nez, bouche, dents -->
+    <path d="M94 93 Q100 89 106 93 Q103 99 100 99 Q97 99 94 93 Z" fill="${PINK}"/>
+    <path d="M100 100 L100 104 M91 104 Q95.5 109 100 104 Q104.5 109 109 104" fill="none" stroke-width="2.6"/>
+    <rect x="96" y="106" width="8" height="7" rx="1.5" fill="#fff" stroke-width="2.2"/>
+    <line x1="100" y1="106" x2="100" y2="113" stroke-width="1.6"/>
+    <!-- foulard bleu nuit -->
+    <path d="M58 124 Q100 142 142 124 L138 136 Q100 154 62 136 Z" fill="${N}"/>
+    <circle cx="100" cy="140" r="5" fill="${GOLD}" stroke="${GOLD2}" stroke-width="2"/>
+    <!-- pièce tenue dans les pattes -->
+    <circle cx="100" cy="166" r="25" fill="${GOLD}" stroke="${GOLD2}" stroke-width="3.4"/>
+    <circle cx="100" cy="166" r="18" fill="none" stroke="${GOLDL}" stroke-width="2.4"/>
+    <text x="100" y="175.5" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="800" font-size="25" fill="${N}" stroke="none">€</text>
+    <!-- pattes -->
+    <ellipse cx="74" cy="160" rx="11" ry="9" fill="${FUR}" transform="rotate(-20 74 160)"/>
+    <ellipse cx="126" cy="160" rx="11" ry="9" fill="${FUR}" transform="rotate(20 126 160)"/>
+  </g>
+</svg>`;
+}
+
+
 (function(){
   const $ = id => document.getElementById(id);
   const eur = v => Math.round(v).toLocaleString('fr-FR') + ' €';
@@ -742,6 +817,7 @@ function heuresSup(res, hSemaine, semaines, effectif) {
     $('gainA').textContent = (state.mode==='sal' ? 'de net en plus chaque mois pour vous · +' : 'de net en plus chaque mois pour votre salarié · +') + eur(L.gainNet) + ' par an';
     $('coutSame').textContent = eur(r.cout/12);
     flowRender(r, L);
+    const gr = Math.round(L.gainNet/12); if (gr !== lastGain) { lastGain = gr; nettoCelebrate(); }
     const prel = r.totSal + r.netPat, prelL = Math.max(prel - L.gainNet, 0), k = prel ? prelL/prel : 0;
     setCol($('colAuj'), r.net, r.totSal, r.netPat);
     setCol($('colL'), L.netL, r.totSal*k, r.netPat*k);
@@ -789,6 +865,23 @@ function heuresSup(res, hSemaine, semaines, effectif) {
     state.g = parseFloat(b.dataset.v); render();
   });
 
+
+  /* ===== Netto ===== */
+  let nettoPuff = 0, nettoRaf = 0, bubbleT = 0;
+  function nettoDraw(p){ $('netto').innerHTML = nettoSVG(p); }
+  function nettoCelebrate(){
+    const el = $('netto'); cancelAnimationFrame(nettoRaf);
+    el.classList.remove('hop'); void el.offsetWidth; el.classList.add('hop');
+    const t0 = performance.now();
+    const step = now => {
+      const k = Math.min((now - t0) / 650, 1);
+      nettoPuff = 1 - Math.pow(1 - k, 3); nettoDraw(nettoPuff);
+      if (k < 1) nettoRaf = requestAnimationFrame(step);
+    };
+    nettoDraw(0); nettoRaf = requestAnimationFrame(step);
+    const bb = $('nettoBubble'); bb.classList.add('on'); clearTimeout(bubbleT); bubbleT = setTimeout(() => bb.classList.remove('on'), 2200);
+  }
+  let lastGain = null;
   /* ===== Partage ===== */
   const SITE = 'https://plusdenet.fr/';
   const FONT = '"Plus Jakarta Sans", system-ui, sans-serif';
@@ -816,6 +909,7 @@ function heuresSup(res, hSemaine, semaines, effectif) {
 
   function rr(ctx,x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
   function fmt(v){ return Math.round(v).toLocaleString('fr-FR').replace(/\u202f|\u00a0/g,' ') + ' €'; }
+  function k0(t){ return 1 - Math.pow(1 - Math.min(Math.max(t / .55, 0), 1), 3); }
   function ease(t){ return 1 - Math.pow(1 - Math.min(Math.max(t,0),1), 3); }
 
   // Carte 1080 x 1350 ; t de 0 à 1 pour l'animation
@@ -834,6 +928,12 @@ function heuresSup(res, hSemaine, semaines, effectif) {
     [['Plus de ', '#fff'], ['NE', GOLD], ['t', '#fff']].forEach(([txt,c]) => { ctx.fillStyle = c; ctx.fillText(txt, x, y0); x += ctx.measureText(txt).width; });
     ctx.font = '700 24px ' + FONT; ctx.fillStyle = GOLD;
     ctx.fillText((emp ? 'LE SIMULATEUR POUR LES EMPLOYEURS' : 'LE SIMULATEUR POUR LES SALARIÉS').split('').join(String.fromCharCode(8202)), 80, y0 + 44);
+    if (nettoOK && NETTO.length) {
+      const img = NETTO[Math.round(k0(t) * 10)];
+      const bounce = Math.sin(Math.min(t / .55, 1) * Math.PI) * 18;
+      ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.3)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 12;
+      ctx.drawImage(img, 770, 60 - bounce, 240, 252); ctx.restore();
+    }
     // eyebrow + titre
     ctx.font = '800 30px ' + FONT; ctx.fillStyle = GOLD;
     ctx.fillText('AVEC LE PROJET DE DAVID LISNARD', 80, 330);
@@ -882,7 +982,22 @@ function heuresSup(res, hSemaine, semaines, effectif) {
     ctx.fillText((emp ? 'Calculez pour vos salariés' : 'Et vous, combien ?') + '  ·  plusdenet.fr', W/2, 1238);
     ctx.textAlign = 'left'; ctx.globalAlpha = 1;
   }
-  async function fontsReady(){ try { await Promise.all(['800 60px','700 40px','600 30px','400 30px'].map(f => document.fonts.load(f + ' "Plus Jakarta Sans"'))); } catch(e){} }
+  const NETTO = []; let nettoOK = true;
+  function nettoImages(){
+    if (NETTO.length) return Promise.all(NETTO.map(i => i.ready));
+    for (let i = 0; i <= 10; i++) {
+      const img = new Image();
+      img.ready = new Promise(res => { img.onload = res; img.onerror = () => { nettoOK = false; res(); }; });
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(nettoSVG(i/10));
+      NETTO.push(img);
+    }
+    return Promise.all(NETTO.map(i => i.ready)).then(() => {
+      try { const c = document.createElement('canvas'); c.width = c.height = 4; const x = c.getContext('2d'); x.drawImage(NETTO[0],0,0,4,4); c.toDataURL(); } catch(e){ nettoOK = false; }
+    });
+  }
+  async function fontsReady(){
+    await nettoImages(); try { await Promise.all(['800 60px','700 40px','600 30px','400 30px'].map(f => document.fonts.load(f + ' "Plus Jakarta Sans"'))); } catch(e){}
+  }
   const FMT = { post:[1080,1350], story:[1080,1920] };
   function newCanvas(f){ const c = document.createElement('canvas'); c.width = FMT[f][0]; c.height = FMT[f][1]; return c; }
   // Story 9:16 : la carte est centrée, en dehors des zones masquées par Instagram et TikTok
