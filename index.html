@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Plus de NEt | Combien de net en plus sur votre fiche de paie ?</title>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://plusdenet.fr/">
+<meta property="og:title" content="Plus de NEt : combien de net en plus avec le projet de David Lisnard ?">
+<meta property="og:description" content="Entrez votre salaire brut. Salarié ou chef d'entreprise, voyez en 10 secondes ce que changerait le projet de David Lisnard.">
+<meta property="og:image" content="https://plusdenet.fr/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://plusdenet.fr/og.png">
+<meta name="theme-color" content="#212B67">
 <meta name="description" content="Entrez votre salaire brut : combien de net en plus sur votre fiche de paie avec le projet de David Lisnard. Version chef d'entreprise disponible.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans@5/latin-400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans@5/latin-600.css">
@@ -241,6 +251,36 @@ body.mode-sal .only-emp,body.mode-emp .only-sal{display:none!important}
 .fchip{background:var(--accent);color:var(--brand);border-radius:999px;padding:5px 12px;font-family:var(--font-title);font-weight:800;font-size:16px}
 .fnote{font-size:12px;color:var(--muted);margin:12px 0 0}
 
+
+/* ===== Partage ===== */
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:8px;border:0;cursor:pointer;background:var(--accent);color:var(--brand);font:800 15px var(--font-title);padding:14px 18px;border-radius:999px;box-shadow:0 10px 30px rgba(33,43,103,.35),0 0 0 4px rgba(255,255,255,.6);animation:fabIn .5s ease .8s both}
+.fab:active{transform:scale(.96)}
+@keyframes fabIn{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.fab.pulse{animation:fabPulse 1.2s ease 2}
+@keyframes fabPulse{0%,100%{box-shadow:0 10px 30px rgba(33,43,103,.35),0 0 0 4px rgba(255,255,255,.6)}50%{box-shadow:0 10px 30px rgba(33,43,103,.35),0 0 0 12px rgba(195,167,86,.35)}}
+.cta-share{display:block;margin:16px auto 0;border:0;cursor:pointer;background:#fff;color:var(--brand);font:800 15px var(--font-title);padding:12px 22px;border-radius:999px}
+.sheet{position:fixed;inset:0;z-index:50}
+.sheet[hidden]{display:none}
+.sheet-bg{position:absolute;inset:0;background:rgba(14,20,36,.55);backdrop-filter:blur(2px)}
+.sheet-panel{position:absolute;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;background:#fff;border-radius:26px 26px 0 0;padding:10px 18px calc(18px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto;animation:sheetUp .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:none}}
+.sheet-grab{width:44px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 10px}
+.sheet-head{display:flex;justify-content:space-between;align-items:center}
+.sheet-head h3{font-family:var(--font-title);font-weight:800;font-size:20px;color:var(--brand);margin:0}
+.sheet-x{border:0;background:var(--bg);width:36px;height:36px;border-radius:50%;font-size:22px;color:var(--brand);cursor:pointer}
+.sh-prev{margin:12px auto 8px;border-radius:16px;overflow:hidden;background:var(--brand);aspect-ratio:4/5;max-height:42vh;display:flex;justify-content:center}
+.sh-prev img{height:100%;max-width:100%;object-fit:contain}
+.sh-opt{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted);margin:6px 0 12px}
+.sh-opt input{width:18px;height:18px;accent-color:var(--brand)}
+.sh-main{width:100%;border:0;cursor:pointer;background:var(--brand);color:#fff;font:800 16px var(--font-title);padding:15px;border-radius:14px}
+.sh-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.sh-btn{display:flex;align-items:center;justify-content:center;text-decoration:none;border:0;cursor:pointer;font:700 14px var(--font-body);padding:12px 6px;border-radius:12px;background:var(--bg);color:var(--brand)}
+.sh-btn.wa{background:#25D366;color:#fff}.sh-btn.fb{background:#1877F2;color:#fff}.sh-btn.x{background:#000;color:#fff}.sh-btn.li{background:#0A66C2;color:#fff}.sh-btn.tg{background:#229ED9;color:#fff}
+.sh-dl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.sh-dl button{border:2px solid var(--accent);background:var(--accent-soft);color:var(--brand);font:700 14px var(--font-body);padding:11px 6px;border-radius:12px;cursor:pointer}
+.sh-hint{font-size:12px;color:var(--muted);margin:10px 0 0}
+footer{padding-bottom:90px}
+
 /* Footer */
 footer{background:var(--brand);color:rgba(255,255,255,.8);font-size:13px;padding:26px 0;margin-top:40px}
 footer h4{color:var(--accent);text-transform:uppercase;letter-spacing:.12em;font-family:var(--font-title);margin:0 0 8px;font-size:14px}
@@ -317,13 +357,14 @@ footer a{color:#fff}
       </div>
       <div class="arrow" aria-hidden="true">→</div>
       <div class="side after">
-        <div class="tag">Avec Lisnard</div>
+        <div class="tag">Avec David Lisnard</div>
         <div class="num" id="netLM2">–</div>
         <div class="cap" data-emp="nets par mois versés à votre salarié" data-sal="nets par mois sur votre fiche de paie">nets par mois versés à votre salarié</div>
       </div>
     </div>
 
     <div class="delta"><span id="gainM">–</span><small id="gainA">–</small></div>
+    <button class="cta-share" data-share>Partager mon résultat</button>
     <div class="same"><span data-emp="Votre coût employeur ne bouge pas&nbsp;:" data-sal="Le coût pour votre employeur ne bouge pas&nbsp;:">Votre coût employeur ne bouge pas&nbsp;:</span> <b id="coutSame">–</b> par mois.</div>
 
     <div class="ratio100">
@@ -331,7 +372,7 @@ footer a{color:#fff}
       <div class="r-row">
         <div class="r-cell"><b id="p100a">63&nbsp;€</b><span data-emp="lui reviennent en net<br>aujourd'hui" data-sal="vous reviennent en net<br>aujourd'hui">lui reviennent en net<br>aujourd'hui</span></div>
         <div class="arrow">→</div>
-        <div class="r-cell after"><b id="p100l">70&nbsp;€</b><span data-emp="lui reviennent en net<br>avec Lisnard" data-sal="vous reviennent en net<br>avec Lisnard">lui reviennent en net<br>avec Lisnard</span></div>
+        <div class="r-cell after"><b id="p100l">70&nbsp;€</b><span data-emp="lui reviennent en net<br>avec David Lisnard" data-sal="vous reviennent en net<br>avec David Lisnard">lui reviennent en net<br>avec David Lisnard</span></div>
       </div>
       <div class="r-foot">Le reste part en cotisations salariales et en charges patronales.</div>
     </div>
@@ -343,7 +384,7 @@ footer a{color:#fff}
       </div>
       <div class="tower">
         <div class="col" id="colL"><div class="seg-pat"></div><div class="seg-sal"></div><div class="seg-net"><span></span></div></div>
-        <div class="tl">Avec Lisnard<br><small>100&nbsp;€ dépensés</small></div>
+        <div class="tl">Avec David Lisnard<br><small>100&nbsp;€ dépensés</small></div>
       </div>
       <div class="tlegend">
         <div class="tlead" data-emp="Vos 100&nbsp;€ se répartissent en" data-sal="Ces 100&nbsp;€ se répartissent en">Vos 100&nbsp;€ se répartissent en</div>
@@ -363,11 +404,11 @@ footer a{color:#fff}
     <p class="sub"><span data-emp="Votre salarié vous coûte" data-sal="Votre employeur paie pour vous">Votre salarié vous coûte</span> <b id="fCout">–</b> par mois. Voici ce que devient chaque euro.</p>
     <div id="fRows" class="frows"></div>
     <div class="fbox">
-      <div class="fbox-h">Ce que Lisnard veut rendre en net</div>
+      <div class="fbox-h">Ce que David Lisnard veut rendre en net</div>
       <div class="ftot">
         <div class="ftl">Total prélevé chaque mois</div>
         <div class="fbar"><div class="fkeep" id="fKeep"></div><div class="fcut" id="fCut"></div></div>
-        <div class="fnums"><span><b id="fPrelA">–</b> aujourd'hui</span><span><b id="fPrelL" class="gold">–</b> avec Lisnard</span></div>
+        <div class="fnums"><span><b id="fPrelA">–</b> aujourd'hui</span><span><b id="fPrelL" class="gold">–</b> avec David Lisnard</span></div>
       </div>
       <div class="fcutline"><span class="fchip">−&nbsp;<b id="fCutM">–</b> par mois</span><span data-emp="de prélèvements en moins, versés en net à votre salarié" data-sal="de prélèvements en moins, versés en net sur votre fiche de paie">de prélèvements en moins, versés en net</span></div>
       <p class="fnote">Le programme prévoit 120&nbsp;milliards d'euros de baisse des cotisations patronales et salariales, sans dire encore quelles lignes baissent ni de combien. Le montant surligné est le total rendu en net selon notre hypothèse, pas une répartition officielle par ligne.</p>
@@ -387,7 +428,7 @@ footer a{color:#fff}
       </div>
       <div class="arrow dk" aria-hidden="true">→</div>
       <div class="side after lt">
-        <div class="tag">Avec Lisnard</div>
+        <div class="tag">Avec David Lisnard</div>
         <div class="num" id="hsL">–</div>
         <div class="cap">par an pour vous · majoration 10&nbsp;%, sans charges patronales</div>
       </div>
@@ -431,12 +472,42 @@ footer a{color:#fff}
   </section>
 </main>
 
+
+<!-- ===== Partage ===== -->
+<button class="fab" id="fab" data-share aria-label="Partager mon résultat">
+  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+  <span>Partager</span>
+</button>
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-bg" data-close></div>
+  <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="shTitle">
+    <div class="sheet-grab"></div>
+    <div class="sheet-head"><h3 id="shTitle">Partagez votre résultat</h3><button class="sheet-x" data-close aria-label="Fermer">×</button></div>
+    <div class="sh-prev"><img id="shImg" alt="Aperçu de l'image à partager"></div>
+    <label class="sh-opt"><input type="checkbox" id="shSalary"> <span>Afficher le salaire sur l'image et dans le lien</span></label>
+    <button class="sh-main" id="shNative">Partager l'image</button>
+    <div class="sh-grid">
+      <a id="shWa" target="_blank" rel="noopener" class="sh-btn wa">WhatsApp</a>
+      <a id="shFb" target="_blank" rel="noopener" class="sh-btn fb">Facebook</a>
+      <a id="shX" target="_blank" rel="noopener" class="sh-btn x">X</a>
+      <a id="shLi" target="_blank" rel="noopener" class="sh-btn li">LinkedIn</a>
+      <a id="shTg" target="_blank" rel="noopener" class="sh-btn tg">Telegram</a>
+      <button id="shCopy" class="sh-btn">Copier le lien</button>
+    </div>
+    <div class="sh-dl">
+      <button id="shDlImg">Télécharger l'image</button>
+      <button id="shDlVid">Créer la mini-vidéo</button>
+    </div>
+    <p class="sh-hint" id="shHint">Instagram et TikTok&nbsp;: téléchargez l'image ou la vidéo, puis publiez-la en story ou en post.</p>
+  </div>
+</div>
+
 <footer>
   <div class="wrap">
     <h4>Hypothèses et sources</h4>
     <ul>
       <li>Calcul 2026&nbsp;: plafond de la Sécurité sociale 48&nbsp;060&nbsp;€, SMIC annuel 21&nbsp;876,40&nbsp;€, réduction générale dégressive unique (RGDU) avec Tmin 0,02, Tdelta 0,3781 (moins de 50 salariés) ou 0,3821, exposant 1,75. Temps plein, métropole, sans versement mobilité, mutuelle ni convention collective. Taux accident du travail indicatif de 1&nbsp;%.</li>
-      <li>Projet Lisnard&nbsp;: 120 milliards d'euros de baisse de cotisations rendus en salaire net, sans alourdir le coût du travail. Aucun barème officiel n'est publié. Hypothèse retenue&nbsp;: +10&nbsp;% de net en première étape (250&nbsp;€ par mois sur un salaire médian de 2&nbsp;500&nbsp;€, chiffre annoncé en août 2026) et +16&nbsp;% à terme (environ 400&nbsp;€ par mois annoncés).</li>
+      <li>Projet de David Lisnard&nbsp;: 120 milliards d'euros de baisse de cotisations rendus en salaire net, sans alourdir le coût du travail. Aucun barème officiel n'est publié. Hypothèse retenue&nbsp;: +10&nbsp;% de net en première étape (250&nbsp;€ par mois sur un salaire médian de 2&nbsp;500&nbsp;€, chiffre annoncé en août 2026) et +16&nbsp;% à terme (environ 400&nbsp;€ par mois annoncés).</li>
       <li>Heures sup&nbsp;: 47 semaines travaillées par an. «&nbsp;Sans supplément de charges patronales&nbsp;» est interprété comme une exonération de charges patronales sur les heures sup. Déduction forfaitaire actuelle de 1,50&nbsp;€ par heure prise en compte pour les entreprises de moins de 20 salariés.</li>
       <li>Sources&nbsp;: <a href="https://entreprendre.service-public.gouv.fr/vosdroits/F24542" target="_blank" rel="noopener">service-public.fr (RGDU)</a>, <a href="https://www.entreprises.cci-paris-idf.fr/fiches-pratiques/les-charges-sociales-au-1er-janvier-2026" target="_blank" rel="noopener">CCI Paris (taux 2026)</a>, <a href="https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-ameliorer-le-pouvoir-d-achat/" target="_blank" rel="noopener">Nouvelle Énergie (pouvoir d'achat)</a>, <a href="https://unenouvelleenergie.fr/notre-programme/" target="_blank" rel="noopener">programme</a>.</li>
     </ul>
@@ -704,6 +775,204 @@ function heuresSup(res, hSemaine, semaines, effectif) {
     [...$('scen').children].forEach(x => x.classList.toggle('on', x === b));
     state.g = parseFloat(b.dataset.v); render();
   });
+
+  /* ===== Partage ===== */
+  const SITE = 'https://plusdenet.fr/';
+  const FONT = '"Plus Jakarta Sans", system-ui, sans-serif';
+  let last = null;           // derniers résultats calculés
+  function snapshot(){
+    const brut = parseBrut(), eff = $('eff').value;
+    const r = computeCost(brut, { cadre: state.cadre, effectif: eff });
+    const L = lisnard(r, state.g);
+    const H = heuresSup(r, +$('hs').value, 47, eff);
+    return { mode: state.mode, brut, eff, r, L, H, hsW: +$('hs').value };
+  }
+  function shareURL(withSalary){
+    const emp = state.mode === 'emp';
+    if (!withSalary) return SITE + (emp ? '#employeur' : '');
+    const q = new URLSearchParams({ b: parseBrut(), c: state.cadre ? 1 : 0, e: $('eff').value, g: state.g });
+    if (emp) q.set('h', $('hs').value);
+    return SITE + '?' + q.toString() + (emp ? '#employeur' : '');
+  }
+  function shareText(s){
+    const g = eur(s.L.gainNet/12);
+    return s.mode === 'emp'
+      ? 'Avec le projet de David Lisnard, mon salarié toucherait +' + g + ' nets par mois, sans un euro de plus pour moi. Faites le calcul pour vos salariés :'
+      : 'Avec le projet de David Lisnard, je toucherais +' + g + ' nets par mois sur ma fiche de paie. Et vous, combien ?';
+  }
+
+  function rr(ctx,x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+  function fmt(v){ return Math.round(v).toLocaleString('fr-FR').replace(/\u202f|\u00a0/g,' ') + ' €'; }
+  function ease(t){ return 1 - Math.pow(1 - Math.min(Math.max(t,0),1), 3); }
+
+  // Carte 1080 x 1350 ; t de 0 à 1 pour l'animation
+  function drawCard(ctx, s, withSalary, t){
+    const W = 1080, H = 1350, emp = s.mode === 'emp';
+    const NAVY = '#212B67', GOLD = '#C3A756', CREAM = '#F9F4E1';
+    ctx.fillStyle = NAVY; ctx.fillRect(0,0,W,H);
+    const gr = ctx.createRadialGradient(W-80,90,10,W-80,90,520); gr.addColorStop(0,'rgba(195,167,86,.38)'); gr.addColorStop(1,'rgba(195,167,86,0)');
+    ctx.fillStyle = gr; ctx.fillRect(0,0,W,H);
+    ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+    // logo
+    ctx.font = '800 58px ' + FONT;
+    let x = 80; const y0 = 130;
+    [['Plus de ', '#fff'], ['NE', GOLD], ['t', '#fff']].forEach(([txt,c]) => { ctx.fillStyle = c; ctx.fillText(txt, x, y0); x += ctx.measureText(txt).width; });
+    ctx.font = '700 24px ' + FONT; ctx.fillStyle = GOLD;
+    ctx.fillText((emp ? 'LE SIMULATEUR POUR LES EMPLOYEURS' : 'LE SIMULATEUR POUR LES SALARIÉS').split('').join(String.fromCharCode(8202)), 80, y0 + 44);
+    // eyebrow + titre
+    ctx.font = '800 30px ' + FONT; ctx.fillStyle = GOLD;
+    ctx.fillText('AVEC LE PROJET DE DAVID LISNARD', 80, 330);
+    ctx.font = '800 64px ' + FONT; ctx.fillStyle = '#fff';
+    ctx.fillText(emp ? 'Mon salarié toucherait' : 'Je toucherais', 80, 410);
+    // gros chiffre
+    const k = ease(t / .55);
+    ctx.font = '800 200px ' + FONT; ctx.fillStyle = GOLD;
+    ctx.fillText('+' + fmt(s.L.gainNet/12 * k), 72, 610);
+    ctx.font = '700 46px ' + FONT; ctx.fillStyle = '#fff';
+    ctx.fillText('nets en plus par mois', 80, 685);
+    ctx.font = '400 36px ' + FONT; ctx.fillStyle = 'rgba(255,255,255,.8)';
+    ctx.fillText(emp ? 'sans un euro de plus pour mon entreprise' : 'sans coûter plus à mon employeur', 80, 740);
+    // bloc 100 €
+    const a2 = ease((t - .45) / .3);
+    ctx.globalAlpha = a2;
+    const by = 800 + (1 - a2) * 30;
+    ctx.font = '700 32px ' + FONT; ctx.fillStyle = '#fff';
+    ctx.fillText(emp ? 'Sur 100 € que je dépense pour lui :' : 'Sur 100 € que mon employeur dépense pour moi :', 80, by + 10);
+    const bw = 430, bh = 190;
+    rr(ctx, 80, by + 40, bw, bh, 30); ctx.fillStyle = 'rgba(255,255,255,.09)'; ctx.fill();
+    rr(ctx, W - 80 - bw, by + 40, bw, bh, 30); ctx.fillStyle = GOLD; ctx.fill();
+    ctx.textAlign = 'center';
+    ctx.font = '800 96px ' + FONT;
+    ctx.fillStyle = '#fff'; ctx.fillText(Math.round(s.L.partNetAuj*100) + ' €', 80 + bw/2, by + 155);
+    ctx.fillStyle = NAVY; ctx.fillText(Math.round(s.L.partNetL*100) + ' €', W - 80 - bw/2, by + 155);
+    ctx.font = '600 28px ' + FONT;
+    ctx.fillStyle = 'rgba(255,255,255,.8)'; ctx.fillText(emp ? 'lui reviennent aujourd’hui' : 'me reviennent aujourd’hui', 80 + bw/2, by + 205);
+    ctx.fillStyle = NAVY; ctx.fillText('avec David Lisnard', W - 80 - bw/2, by + 205);
+    ctx.fillStyle = GOLD; ctx.font = '800 60px ' + FONT; ctx.fillText('→', W/2, by + 150);
+    ctx.textAlign = 'left';
+    // ligne secondaire
+    ctx.font = '600 30px ' + FONT; ctx.fillStyle = 'rgba(255,255,255,.85)';
+    let line2 = '';
+    if (withSalary) line2 = 'Pour ' + fmt(s.brut) + ' brut par an · net ' + fmt(s.r.net/12) + ' → ' + fmt(s.L.netL/12) + ' par mois';
+    else if (emp && s.hsW > 0 && s.H.gainEmployeur > 0) line2 = '+ ' + fmt(s.H.gainEmployeur) + ' économisés par an sur ses heures sup';
+    if (line2) ctx.fillText(line2, 80, by + 285);
+    ctx.globalAlpha = 1;
+    ctx.font = '500 24px ' + FONT; ctx.fillStyle = 'rgba(255,255,255,.55)';
+    ctx.fillText('Simulation indicative, hypothèses détaillées sur le site', 80, 1142);
+    // appel à l'action
+    const a3 = ease((t - .75) / .25);
+    ctx.globalAlpha = a3;
+    rr(ctx, 80, 1170, W - 160, 110, 55); ctx.fillStyle = CREAM; ctx.fill();
+    ctx.textAlign = 'center'; ctx.fillStyle = NAVY; ctx.font = '800 40px ' + FONT;
+    ctx.fillText((emp ? 'Calculez pour vos salariés' : 'Et vous, combien ?') + '  ·  plusdenet.fr', W/2, 1238);
+    ctx.textAlign = 'left'; ctx.globalAlpha = 1;
+  }
+  async function fontsReady(){ try { await Promise.all(['800 60px','700 40px','600 30px','400 30px'].map(f => document.fonts.load(f + ' "Plus Jakarta Sans"'))); } catch(e){} }
+  function newCanvas(){ const c = document.createElement('canvas'); c.width = 1080; c.height = 1350; return c; }
+  async function makeImage(s, withSalary){
+    await fontsReady();
+    const c = newCanvas(); drawCard(c.getContext('2d'), s, withSalary, 1);
+    return new Promise(res => c.toBlob(b => res(b), 'image/png'));
+  }
+  function videoType(){
+    if (!window.MediaRecorder) return null;
+    for (const t of ['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm']) if (MediaRecorder.isTypeSupported(t)) return t;
+    return null;
+  }
+  async function makeVideo(s, withSalary){
+    const type = videoType(); if (!type) return null;
+    await fontsReady();
+    const c = newCanvas(), ctx = c.getContext('2d');
+    drawCard(ctx, s, withSalary, 0);
+    const stream = c.captureStream(30);
+    const rec = new MediaRecorder(stream, { mimeType: type, videoBitsPerSecond: 5000000 });
+    const chunks = []; rec.ondataavailable = e => e.data.size && chunks.push(e.data);
+    const done = new Promise(res => rec.onstop = res);
+    rec.start(100);
+    const D = 2600, HOLD = 2200, t0 = performance.now();
+    await new Promise(res => {
+      const step = now => {
+        const el = now - t0;
+        drawCard(ctx, s, withSalary, Math.min(el / D, 1));
+        if (el < D + HOLD) requestAnimationFrame(step); else res();
+      };
+      requestAnimationFrame(step);
+    });
+    rec.stop(); await done;
+    return new Blob(chunks, { type: type.split(';')[0] });
+  }
+  function download(blob, name){
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+  }
+  function hint(msg){ $('shHint').textContent = msg; }
+
+  async function refreshSheet(){
+    const s = snapshot(), ws = $('shSalary').checked, url = shareURL(ws), txt = shareText(s);
+    const e = encodeURIComponent;
+    $('shWa').href = 'https://wa.me/?text=' + e(txt + ' ' + url);
+    $('shFb').href = 'https://www.facebook.com/sharer/sharer.php?u=' + e(url);
+    $('shX').href = 'https://twitter.com/intent/tweet?text=' + e(txt) + '&url=' + e(url);
+    $('shLi').href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + e(url);
+    $('shTg').href = 'https://t.me/share/url?url=' + e(url) + '&text=' + e(txt);
+    const blob = await makeImage(s, ws);
+    if ($('shImg').dataset.u) URL.revokeObjectURL($('shImg').dataset.u);
+    const u = URL.createObjectURL(blob); $('shImg').src = u; $('shImg').dataset.u = u;
+    last = { s, ws, url, txt, blob };
+  }
+  function openSheet(){
+    $('sheet').hidden = false; document.body.style.overflow = 'hidden';
+    hint('Instagram et TikTok : téléchargez l’image ou la vidéo, puis publiez-la en story ou en post.');
+    refreshSheet();
+  }
+  function closeSheet(){ $('sheet').hidden = true; document.body.style.overflow = ''; }
+  document.querySelectorAll('[data-share]').forEach(b => b.addEventListener('click', openSheet));
+  document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', closeSheet));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+  $('shSalary').addEventListener('change', refreshSheet);
+  $('shNative').addEventListener('click', async () => {
+    if (!last) return;
+    const file = new File([last.blob], 'plusdenet.png', { type: 'image/png' });
+    const data = { files: [file], text: last.txt + ' ' + last.url };
+    try {
+      if (navigator.canShare && navigator.canShare(data)) await navigator.share(data);
+      else if (navigator.share) await navigator.share({ text: last.txt, url: last.url });
+      else { download(last.blob, 'plusdenet.png'); hint('Image téléchargée. Ajoutez-la à votre publication.'); }
+    } catch(e) {}
+  });
+  $('shCopy').addEventListener('click', async () => {
+    if (!last) return;
+    try { await navigator.clipboard.writeText(last.txt + ' ' + last.url); $('shCopy').textContent = 'Lien copié ✓'; }
+    catch(e) { prompt('Copiez ce lien :', last.url); }
+    setTimeout(() => $('shCopy').textContent = 'Copier le lien', 2000);
+  });
+  $('shDlImg').addEventListener('click', () => { if (last) { download(last.blob, 'plusdenet.png'); hint('Image téléchargée (format 4:5, idéal pour Instagram, WhatsApp et LinkedIn).'); } });
+  $('shDlVid').addEventListener('click', async () => {
+    if (!last) return;
+    const btn = $('shDlVid'); btn.disabled = true; btn.textContent = 'Vidéo en cours…';
+    const v = await makeVideo(last.s, last.ws);
+    btn.disabled = false; btn.textContent = 'Créer la mini-vidéo';
+    if (!v) { hint('Votre navigateur ne sait pas créer de vidéo. Partagez plutôt l’image.'); return; }
+    const ext = v.type.includes('mp4') ? 'mp4' : 'webm';
+    const file = new File([v], 'plusdenet.' + ext, { type: v.type });
+    try {
+      if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text: last.txt + ' ' + last.url }); return; }
+    } catch(e) { return; }
+    download(v, 'plusdenet.' + ext); hint('Vidéo téléchargée (5 secondes). Publiez-la en story ou en réel.');
+  });
+
+  // Ouvre une simulation partagée : ?b=30000&c=0&e=11-19&g=0.1&h=4
+  (function readParams(){
+    const q = new URLSearchParams(location.search);
+    if (q.has('b')) { const n = parseInt(q.get('b'),10); if (n > 0) $('brut').value = n.toLocaleString('fr-FR'); }
+    if (q.get('c') === '1') { state.cadre = true; [...$('statut').children].forEach(x => x.classList.toggle('on', x.dataset.v === '1')); }
+    if (q.has('e') && [...$('eff').options].some(o => o.value === q.get('e'))) $('eff').value = q.get('e');
+    if (q.get('g') === '0.16') { state.g = 0.16; [...$('scen').children].forEach(x => x.classList.toggle('on', x.dataset.v === '0.16')); }
+    if (q.has('h')) { const h = parseInt(q.get('h'),10); if (h >= 0 && h <= 8) $('hs').value = h; }
+  })();
+  // Petit signal sur le bouton quand l'utilisateur a saisi un salaire
+  let pulsed = false;
+  $('brut').addEventListener('change', () => { if (!pulsed) { pulsed = true; $('fab').classList.add('pulse'); } });
 
   function setMode(m, push){
     state.mode = m;
